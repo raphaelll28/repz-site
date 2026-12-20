@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coaching sportif · REPZ</title>
+    <meta name="description" content="Découvrez le coaching et laissez vos coordonnées pour être recontacté." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/coach.css" />
+  </head>
+  <body>
+    <main id="state">
+      <section class="card state" role="status">
+        <h1 id="state-title">Chargement…</h1>
+        <p class="muted" id="state-text"></p>
+        <button type="button" id="retry" hidden>Réessayer</button>
+        <noscript><p>Activez JavaScript dans votre navigateur pour voir cette page.</p></noscript>
+      </section>
+    </main>
+
+    <main id="page" hidden>
+      <p class="example" id="example" hidden>Exemple de page : le formulaire n’envoie rien.</p>
+      <header class="hero">
+        <div class="ring" id="avatar"></div>
+        <h1 id="name"></h1>
+        <p class="brand" id="brand" hidden></p>
+        <p class="muted" id="specialty" hidden></p>
+      </header>
+
+      <section class="card" id="bio-card" hidden>
+        <h2>Présentation</h2>
+        <p class="bio" id="bio"></p>
+      </section>
+
+      <section class="card">
+        <h2 id="offer-title"></h2>
+        <p class="price" id="price" hidden><span id="price-value"></span> <small id="price-interval"></small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>Un programme d’entraînement fait pour vous, avec les vidéos des exercices</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4" /></svg>Un plan nutrition adapté à votre objectif</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4" /></svg>Une fiche du jour rapide : poids, sommeil, énergie</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Une messagerie directe avec votre coach (texte, photo, vocal)</li>
+        </ul>
+      </section>
+
+      <section class="card" id="form-card">
+        <div>
+          <h2>Je veux être coaché</h2>
+          <p class="muted" id="form-intro"></p>
+        </div>
+        <form id="form" novalidate>
+          <label><span>Prénom</span>
+            <input name="firstName" autocomplete="given-name" maxlength="60" required aria-describedby="e-firstName" />
+            <span class="error" id="e-firstName" hidden></span></label>
+          <label><span>E-mail</span>
+            <input name="email" type="email" autocomplete="email" autocapitalize="none" maxlength="200" required aria-describedby="e-email" />
+            <span class="error" id="e-email" hidden></span></label>
+          <label><span>Téléphone <span>(facultatif)</span></span>
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+          <label><span>Votre objectif <span>(facultatif)</span></span>
+            <textarea name="message" maxlength="1000" placeholder="Ex. perdre 5 kg avant l’été, reprendre le sport…"></textarea></label>
+          <p class="error" id="send-error" role="alert" hidden></p>
+          <button type="submit" id="send">Envoyer ma demande</button>
+          <p class="small">Vos coordonnées sont transmises uniquement à ce coach. <a href="/confidentialite.html">Confidentialité</a></p>
+        </form>
+      </section>
+
+      <section class="card state" id="sent" tabindex="-1" hidden>
+        <span class="ok" aria-hidden="true">✓</span>
+        <h2>Demande envoyée</h2>
+        <p class="muted" id="sent-text"></p>
+      </section>
+    </main>
+    <footer>Coaching suivi avec <a href="/">REPZ</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>
+    <script src="/coach.js"></script>
+  </body>
+</html>
