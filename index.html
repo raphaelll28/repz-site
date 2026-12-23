@@ -1,40 +1,819 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>REPZ · le suivi coach et client</title>
-    <meta name="description" content="REPZ réunit au même endroit les fiches du jour, les programmes et la nutrition des clients d'un coach sportif." />
-    <link rel="icon" href="favicon.png" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header class="bar">
-      <a class="brand" href="./">REPZ</a>
-    </header>
-    <main>
-      <section class="hero">
-        <img class="icon" src="icon.png" alt="" width="96" height="96" />
-        <h1>Les bilans de vos clients, enfin au même endroit.</h1>
-        <p>REPZ est l'application de suivi pour les coachs sportifs et leurs clients : fiche du jour personnalisable, programmes d'entraînement, plans nutrition et courbes de progression.</p>
-      </section>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REPZ · l'app de suivi pour coachs sportifs</title>
+<meta name="description" content="REPZ réunit programmes, nutrition, fiches du jour, messages et paiements de vos élèves dans une seule app. Gratuit pendant le lancement." />
+<link rel="icon" href="img/logo-repz.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Mise en page inspirée du modèle « Orbit app landing page with 3D scroll phone » (21st.dev), recréée en HTML/CSS/JS avec le contenu et les captures de REPZ. -->
+<style>
+:root {
+  --bg: #fbfaf8; --paper: #fff; --ink: #141312; --muted: #6d6a66; --faint: #a8a49f;
+  --line: #ebe8e4; --line2: #dcd8d3;
+  --or: #ee6716; --or-deep: #c74c08; --or-soft: #fff1e7;
+  --ok: #1f9d55;
+  --r: 20px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 1.05; font-weight: 600; text-wrap: balance; }
+p { margin: 0; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--or-deep); }
+.mute { color: var(--faint); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-      <section class="doc" id="aide">
-        <h2>Aide et contact</h2>
-        <p>Une question, un problème avec l'application ? Écrivez-nous à <a href="mailto:support@repzcoach.app">support@repzcoach.app</a>.</p>
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 14px; border: 0; font: 500 15px/1 "Geist", sans-serif; cursor: pointer; transition: transform .2s var(--ease), background-color .2s, box-shadow .2s; white-space: nowrap; }
+.btn:active { transform: scale(.97); }
+.btn-ink { background: var(--ink); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px -10px rgba(0,0,0,.5); }
+.btn-ink:hover { background: #2a2826; }
+.btn-or { background: linear-gradient(180deg, #f47a2c, var(--or)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px -10px rgba(238,103,22,.7); }
+.btn-or:hover { background: linear-gradient(180deg, #f2711f, var(--or-deep)); }
+.btn-line { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line2); }
+.btn-line:hover { box-shadow: 0 0 0 1px var(--faint); }
+.btn-sm { height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; }
+.btn-block { width: 100%; }
+.store { height: 52px; padding: 0 18px 0 14px; gap: 10px; text-align: left; cursor: default; }
+.store small { display: block; font-size: 10.5px; opacity: .7; font-weight: 400; margin-bottom: 3px; }
+.store b { display: block; font-size: 15px; font-weight: 600; line-height: 1; }
 
-        <h3>Mot de passe oublié</h3>
-        <p>Sur l'écran de connexion, touchez « Mot de passe oublié ? », saisissez votre adresse et ouvrez le lien reçu par e-mail sur votre téléphone.</p>
+/* Barre du haut */
+.bar { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; }
+.bar-in { display: flex; align-items: center; gap: 24px; height: 58px; padding: 0 10px 0 16px; border-radius: 18px; background: rgba(255,255,255,.78); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 0 0 1px rgba(20,19,18,.06), 0 8px 24px -14px rgba(20,19,18,.25); }
+.brand img { height: 26px; width: auto; mix-blend-mode: multiply; }
+.nav { display: flex; gap: 4px; margin-right: auto; }
+.nav a { font-size: 14px; color: var(--muted); padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
+.nav a:hover { color: var(--ink); background: rgba(20,19,18,.04); }
 
-        <h3>Je suis client, comment rejoindre mon coach ?</h3>
-        <p>Votre coach vous ajoute avec votre adresse e-mail. Créez ensuite votre compte dans REPZ avec cette même adresse : votre espace est relié au sien automatiquement.</p>
+/* Téléphone */
+.phone { position: relative; width: 280px; aspect-ratio: 9 / 19.5; border-radius: 48px; padding: 10px; background: linear-gradient(145deg, #2b2a29, #0d0d0d 40%, #1d1c1b); box-shadow: inset 0 0 0 1.5px #3a3836, inset 0 0 0 4px #0b0b0b, 0 50px 90px -40px rgba(20,19,18,.55), 0 20px 40px -20px rgba(20,19,18,.35); }
+.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 31%; height: 26px; translate: -50% 0; border-radius: 999px; background: #050505; z-index: 3; }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 39px; overflow: hidden; background: #f4f3f1; }
+.scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-        <h3>Supprimer mon compte</h3>
-        <p>Dans l'application : Réglages, puis « Supprimer mon compte ». Pour un coach, toutes ses données et celles de ses clients sont effacées.</p>
-      </section>
-    </main>
-    <footer class="foot">
-      <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:contact@repzcoach.app">contact@repzcoach.app</a>
-    </footer>
-  </body>
+/* ===== Héros ===== */
+.hero { position: relative; padding: 150px 0 90px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: -10%; top: -10%; width: 70%; height: 120%; background: radial-gradient(closest-side, rgba(238,103,22,.20), rgba(238,103,22,.06) 55%, transparent); pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font-size: 13px; color: var(--muted); }
+.pill i { font-style: normal; font-size: 11.5px; font-weight: 600; color: #fff; background: var(--or); padding: 3px 8px; border-radius: 999px; }
+.hero h1 { margin-top: 24px; font-size: clamp(46px, 6.6vw, 88px); letter-spacing: -0.05em; line-height: .98; }
+.hl { position: relative; display: inline-block; color: var(--or); }
+.hl svg { position: absolute; left: -2%; bottom: -0.16em; width: 104%; height: .32em; overflow: visible; }
+.hl path { stroke: var(--or); stroke-width: 7; fill: none; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.1s .5s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero .lead { margin-top: 24px; max-width: 46ch; font-size: 17.5px; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.reassure { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+.reassure span { display: inline-flex; align-items: center; gap: 6px; }
+.reassure svg { color: var(--ok); }
+.hero-ph { position: relative; display: grid; place-items: center; min-height: 640px; }
+.hero-ph .phone { width: 300px; animation: rise 1s .15s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) rotate(2deg); } }
+.float { position: absolute; z-index: 4; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 18px 36px -18px rgba(20,19,18,.35); font-size: 12px; color: var(--muted); animation: bob 6s ease-in-out infinite, pop .7s var(--d, .6s) var(--ease) both; }
+.float b { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.float b em { font-style: normal; color: var(--or); font-size: 13px; }
+.f1 { left: 0; top: 22%; }
+.f2 { right: -2%; bottom: 26%; animation-delay: -3s, .8s; --d: .8s; }
+.f3 { left: 4%; bottom: 9%; animation-delay: -1.5s, 1s; --d: 1s; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+@keyframes pop { from { opacity: 0; scale: .85; } }
+.cap { margin-top: 10px; font-size: 12px; color: var(--faint); text-align: center; }
+
+/* ===== Récit au défilement ===== */
+.story { position: relative; height: 420vh; }
+.story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+.steps { position: relative; min-height: 330px; }
+.dashes { display: flex; gap: 6px; }
+.dashes i { width: 18px; height: 3px; border-radius: 9px; background: var(--line2); transition: width .5s var(--ease), background-color .5s; }
+.dashes i.on { width: 34px; background: var(--or); }
+.step { position: absolute; inset: 40px 0 auto 0; opacity: 0; filter: blur(8px); transform: translateY(24px); transition: opacity .6s var(--ease), filter .6s var(--ease), transform .6s var(--ease); pointer-events: none; }
+.step.on { opacity: 1; filter: none; transform: none; pointer-events: auto; }
+.step h2 { margin-top: 14px; font-size: clamp(34px, 4.4vw, 56px); }
+.step p { margin-top: 16px; max-width: 42ch; font-size: 17px; color: var(--muted); }
+.step ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+.step li { display: flex; gap: 10px; align-items: baseline; }
+.step li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--or); translate: 0 -2px; }
+.story-ph { position: relative; display: grid; place-items: center; perspective: 1400px; }
+.story-ph .phone { width: 300px; transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 4deg)); transition: transform .2s linear; }
+.story-ph .scr img { opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.story-ph .scr img.on { opacity: 1; transform: none; }
+.story-glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(238,103,22,.16), transparent); }
+
+/* ===== Plongée dans l'écran ===== */
+.dive { position: relative; height: 260vh; }
+.dive-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.dive-t { position: absolute; top: 17%; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; padding: 0 20px; }
+.dive .phone { width: 240px; padding: 9px; will-change: transform; }
+.dive .scr { background: radial-gradient(120% 70% at 50% 18%, #f7a24f, var(--or) 48%, #d85a0e); }
+.dive-big { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; padding: 0 24px; opacity: 0; pointer-events: none; }
+.dive-big h2 { font-size: clamp(44px, 8vw, 112px); letter-spacing: -0.055em; line-height: .95; }
+.dive-big p { margin: 22px auto 0; max-width: 46ch; font-size: 17px; opacity: .9; }
+
+/* ===== Sections ===== */
+.sec { padding: 130px 0; }
+.head { max-width: 720px; margin: 0 auto 56px; text-align: center; }
+.head h2 { margin-top: 14px; font-size: clamp(36px, 4.8vw, 60px); }
+.head p { margin: 18px auto 0; max-width: 52ch; color: var(--muted); font-size: 17px; }
+[data-rv] { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); transition-delay: var(--d, 0s); }
+[data-rv].in { opacity: 1; transform: none; filter: none; }
+
+/* Comment ça marche : chaque étape a sa petite démo animée */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.how article { --mx: 50%; --my: 0%; position: relative; overflow: hidden; padding: 22px 26px 28px; border-radius: 24px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .4s, opacity .8s var(--ease), filter .8s var(--ease); }
+.how article::before { content: ""; position: absolute; inset: 0; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(238,103,22,.10), transparent 60%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.how article:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px #f4cdb1, 0 30px 50px -30px rgba(238,103,22,.45); }
+.how article:hover::before { opacity: 1; }
+.how .n { position: absolute; right: 18px; bottom: -26px; font-size: 130px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--line); transition: -webkit-text-stroke-color .4s, transform .6s var(--ease); pointer-events: none; }
+.how article:hover .n { -webkit-text-stroke-color: #f6b98d; transform: translateY(-8px); }
+.how h3 { position: relative; margin-top: 22px; font-size: 21px; letter-spacing: -0.02em; }
+.how p { position: relative; margin-top: 8px; font-size: 15px; color: var(--muted); max-width: 30ch; }
+.demo { position: relative; height: 228px; border-radius: 16px; background: linear-gradient(180deg, #faf8f6, #f4f1ee); box-shadow: inset 0 0 0 1px var(--line); padding: 18px; overflow: hidden; }
+.demo .lbl { font-size: 11px; font-weight: 500; color: var(--faint); margin-bottom: 5px; }
+/* 1 · création */
+.field { display: flex; align-items: center; height: 38px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line2); font-size: 14px; font-weight: 500; transition: box-shadow .3s; }
+.field.focus { box-shadow: 0 0 0 1.5px var(--or), 0 0 0 5px rgba(238,103,22,.12); }
+.caret { width: 1.5px; height: 17px; margin-left: 1px; background: var(--or); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.chips { display: flex; gap: 6px; margin-top: 12px; }
+.chip2 { padding: 5px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line2); font-size: 12px; font-weight: 500; color: var(--muted); opacity: 0; transform: translateY(8px) scale(.9); transition: all .45s var(--ease); }
+.chip2.on { opacity: 1; transform: none; }
+.chip2.or { background: var(--or-soft); box-shadow: 0 0 0 1px #f6d2b8; color: var(--or-deep); }
+.mk { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 500; transition: transform .2s var(--ease), background-color .3s; }
+.mk.press { transform: scale(.95); }
+.mk.done { background: var(--ok); }
+/* 2 · invitation */
+.inv { display: flex; align-items: center; gap: 8px; }
+.inv .code { flex: 1; margin: 0; text-align: center; background: #fff; padding: 9px 0; border-radius: 10px; border: 1px dashed var(--line2); font: 600 17px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; transition: border-color .3s, color .3s; }
+.inv.copied .code { border-color: var(--or); color: var(--or-deep); }
+.cp { height: 38px; padding: 0 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; display: grid; place-items: center; min-width: 74px; transition: background-color .3s, transform .2s; }
+.inv.copied .cp { background: var(--or); }
+.inv-sent { margin-top: 10px; font-size: 12px; font-weight: 500; color: var(--ok); opacity: 0; transform: translateY(6px); transition: all .4s var(--ease); }
+.inv-sent.on { opacity: 1; transform: none; }
+.joined { margin-top: 12px; display: grid; gap: 6px; }
+.who { display: flex; align-items: center; gap: 9px; padding: 6px 10px 6px 6px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 12.5px; opacity: 0; transform: translateX(-16px); transition: all .5s var(--ease); }
+.who.on { opacity: 1; transform: none; }
+.who i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 10px; font-weight: 600; color: var(--or-deep); background: var(--or-soft); }
+.who b { font-weight: 500; } .who span { margin-left: auto; color: var(--ok); font-size: 11.5px; font-weight: 500; }
+/* 3 · suivi */
+.feed { display: grid; gap: 8px; }
+.ev { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 14px -10px rgba(20,19,18,.25); font-size: 12.5px; animation: evin .55s var(--ease) both; }
+.ev:first-child { box-shadow: 0 0 0 1px #f6d2b8, 0 10px 20px -12px rgba(238,103,22,.45); }
+.ev .d { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--or-soft); color: var(--or-deep); }
+.ev b { font-weight: 500; } .ev small { display: block; color: var(--faint); font-size: 11px; }
+.ev.out { animation: evout .4s var(--ease) both; }
+@keyframes evin { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+@keyframes evout { to { opacity: 0; transform: translateY(10px); } }
+
+/* Bandeau des fonctionnalités */
+.marq { display: grid; gap: 12px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marq-row { display: flex; gap: 12px; width: max-content; animation: slide 46s linear infinite; }
+.marq-row.rev { animation-direction: reverse; animation-duration: 54s; }
+.marq:hover .marq-row { animation-play-state: paused; }
+.tag { display: inline-flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tag span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--or-soft); color: var(--or-deep); }
+.tag small { font-size: 11px; font-weight: 600; color: var(--or-deep); background: var(--or-soft); padding: 2px 7px; border-radius: 999px; }
+@keyframes slide { to { transform: translateX(calc(-50% - 6px)); } }
+
+/* Tarifs (d'après le composant « Pricing section » de 21st.dev, recréé en HTML/CSS/JS aux couleurs de REPZ) */
+.pz { position: relative; overflow: hidden; padding: 120px 0 110px; background: #f3f2f0; }
+.pz::before { content: ""; position: absolute; top: 0; left: 10%; width: 80%; height: 100%; background: radial-gradient(circle at center, rgba(238,103,22,.42) 0%, transparent 70%); mix-blend-mode: multiply; pointer-events: none; }
+.pz .wrap { position: relative; }
+.pz-head { max-width: 780px; margin: 0 auto 26px; text-align: center; }
+.pz-head h2 { font-size: clamp(32px, 5.2vw, 62px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.pz-hl { display: inline-block; padding: 2px 12px 6px; border: 1.5px dashed var(--or); border-radius: 14px; background: #ffe6d5; color: var(--ink); }
+.pz-head p { margin: 16px auto 0; max-width: 54ch; color: var(--muted); font-size: 16px; }
+[data-pz] { opacity: 0; transform: translateY(-20px); filter: blur(10px); transition: opacity .5s ease, transform .5s ease, filter .5s ease; transition-delay: calc(var(--i, 0) * .14s); }
+[data-pz].in { opacity: 1; transform: none; filter: none; }
+.pz-sw { position: relative; display: flex; width: max-content; margin: 0 auto; padding: 4px; border-radius: 999px; background: #fafafa; border: 1px solid #e5e5e5; }
+.pz-sw button { position: relative; z-index: 1; height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: none; font: 500 16px/1 "Geist", sans-serif; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: color .25s; }
+.pz-sw button:hover { color: var(--ink); }
+.pz-sw button[aria-pressed=true] { color: #fff; }
+.pz-sw small { padding: 3px 8px; border-radius: 999px; background: var(--or-soft); color: var(--ink); font-size: 12px; font-weight: 500; }
+.pz-th { position: absolute; top: 4px; left: 4px; height: 48px; border-radius: 999px; border: 4px solid var(--or); background: linear-gradient(0deg, #f47a2c, #f7955a 50%, var(--or)); box-shadow: 0 2px 6px rgba(238,103,22,.6); transition: transform .5s cubic-bezier(.34,1.45,.64,1), width .5s cubic-bezier(.34,1.45,.64,1); }
+.pz-launch { margin: 18px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
+.pz-launch i { font-style: normal; font-size: 11.5px; font-weight: 600; color: #fff; background: var(--ok); padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+.pz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1160px; margin: 30px auto 0; }
+.pz-card { position: relative; height: 100%; padding: 26px; border-radius: 16px; background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .35s var(--ease), box-shadow .35s; }
+.pz-card.pop { background: #fff5ee; box-shadow: 0 0 0 2px var(--or); border-color: transparent; }
+.pz-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pz-card h3 { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.pz-badge { padding: 5px 12px; border-radius: 999px; background: var(--or); color: #fff; font-size: 13px; font-weight: 500; }
+.pz-desc { margin-top: 8px; font-size: 14px; color: var(--muted); min-height: 44px; }
+.pz-price { display: flex; align-items: baseline; gap: 6px; margin-top: 18px; }
+.pz-amt { display: inline-flex; font-size: 42px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pz-amt .dg { display: inline-block; height: 1em; overflow: hidden; }
+.pz-amt .st { display: flex; flex-direction: column; transition: transform .75s cubic-bezier(.3,1.25,.5,1); }
+.pz-amt .st span { height: 1em; line-height: 1; }
+.pz-amt .sp { display: inline-block; }
+.pz-cur { font-size: 30px; font-weight: 600; }
+.pz-per { color: var(--muted); font-size: 15px; }
+.pz-bill { margin-top: 6px; min-height: 21px; font-size: 13px; color: var(--muted); }
+.pz-bill s { color: var(--faint); margin-right: 6px; }
+.pz-btn { display: flex; align-items: center; justify-content: center; width: 100%; margin: 22px 0 6px; padding: 15px; border-radius: 12px; font-size: 18px; font-weight: 500; color: #fff; background: linear-gradient(0deg, #171717, #525252); border: 1px solid #404040; box-shadow: 0 10px 18px -8px rgba(23,23,23,.7); transition: transform .2s var(--ease), filter .2s; }
+.pz-btn:hover { filter: brightness(1.12); }
+.pz-btn:active { transform: scale(.98); }
+.pz-card.pop .pz-btn { background: linear-gradient(0deg, var(--or), var(--or-deep)); border-color: #f79a5f; box-shadow: 0 12px 22px -8px rgba(238,103,22,.75); }
+.pz-feat { margin: 0; padding: 18px 0; list-style: none; display: grid; gap: 10px; }
+.pz-feat li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pz-feat svg { flex: none; color: #262626; }
+.pz-inc { padding-top: 16px; border-top: 1px solid #e5e5e5; }
+.pz-inc h4 { margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+.pz-inc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.pz-inc li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pz-ck { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f0fdf4; border: 1px solid var(--or); color: var(--or); }
+.soon { font-size: 11px; font-weight: 600; color: var(--or-deep); background: var(--or-soft); padding: 1px 7px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+.pz-dots { display: none; justify-content: center; gap: 6px; margin-top: 4px; }
+.pz-dots i { width: 7px; height: 7px; border-radius: 9px; background: #d6d3cf; transition: width .35s var(--ease), background-color .35s; }
+.pz-dots i.on { width: 22px; background: var(--or); }
+/* Effets des cartes de prix (inspirés des composants « 3D Card Effect » et « Shiny Button » de 21st.dev) */
+.pz-card { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .5s var(--ease), box-shadow .4s var(--ease), border-color .4s; will-change: transform; }
+.pz-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(238,103,22,.16), transparent 55%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.pz-card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: radial-gradient(260px circle at var(--gx) var(--gy), var(--or), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.pz-card > * { position: relative; z-index: 1; transition: transform .5s var(--ease); }
+.pz-card.tilt { transition: transform .12s linear, box-shadow .4s var(--ease), border-color .4s; }
+.pz-card:hover, .pz-card.tilt { box-shadow: 0 0 0 1px rgba(238,103,22,.45), 0 40px 80px -18px rgba(238,103,22,.62), 0 16px 36px -12px rgba(238,103,22,.5); border-color: transparent; }
+.pz-card.pop:hover, .pz-card.pop.tilt { box-shadow: 0 0 0 2px var(--or), 0 44px 90px -16px rgba(238,103,22,.75), 0 18px 40px -12px rgba(238,103,22,.6); }
+.pz-card:hover::before, .pz-card:hover::after, .pz-card.tilt::before, .pz-card.tilt::after { opacity: 1; }
+.pz-card:hover .pz-price, .pz-card.tilt .pz-price { transform: translateZ(40px); }
+.pz-card:hover .pz-btn, .pz-card.tilt .pz-btn { transform: translateZ(30px); }
+.pz-card:hover .pz-top, .pz-card.tilt .pz-top { transform: translateZ(24px); }
+
+/* Boutons animés : reflet qui traverse, flèche qui glisse, onde au clic */
+.pz-btn, .btn { position: relative; overflow: hidden; isolation: isolate; }
+.pz-btn::before, .btn-or::before, .btn-ink::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-20deg); z-index: -1; transition: none; pointer-events: none; }
+.pz-btn:hover::before, .btn-or:hover::before, .btn-ink:hover::before { left: 120%; transition: left .75s var(--ease); }
+.pz-btn .arr { display: inline-grid; width: 0; opacity: 0; margin-left: 0; transform: translateX(-8px); transition: width .35s var(--ease), opacity .3s, margin .35s var(--ease), transform .35s var(--ease); }
+.pz-btn:hover .arr { width: 18px; opacity: 1; margin-left: 10px; transform: none; }
+.pz-btn:hover { letter-spacing: .01em; }
+.btn svg { transition: transform .3s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.rip { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: rip .6s ease-out forwards; pointer-events: none; z-index: -1; }
+.btn-line .rip { background: rgba(238,103,22,.2); }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+.pz-card.pop .pz-btn { animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 12px 22px -8px rgba(238,103,22,.75), 0 0 0 6px rgba(238,103,22,.12); } }
+@media (hover: none) { .pz-card:hover .pz-price, .pz-card:hover .pz-btn, .pz-card:hover .pz-top { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pz-card { transform: none !important; } .pz-card.pop .pz-btn { animation: none; } }
+.pz-fine { margin-top: 26px; text-align: center; font-size: 13px; color: var(--muted); }
+@media (max-width: 1100px) { .pz-grid { gap: 12px; } .pz-card { padding: 20px; } .pz-card h3 { font-size: 24px; } .pz-amt { font-size: 34px; } .pz-cur { font-size: 24px; } .pz-btn { font-size: 16px; padding: 13px; } }
+@media (max-width: 960px) { .pz { padding: 90px 0; } }
+/* Sur téléphone : les 3 cartes restent côte à côte, on glisse de l'une à l'autre */
+@media (max-width: 760px) {
+  .pz-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 26px -16px 0; padding: 14px 16px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pz-grid::-webkit-scrollbar { display: none; }
+  .pz-grid > div { flex: 0 0 82%; scroll-snap-align: center; }
+  .pz-desc { min-height: 42px; }
+  .pz-dots { display: flex; }
+}
+@media (max-width: 560px) { .pz-sw button { height: 40px; padding: 0 12px; font-size: 14.5px; } .pz-th { height: 40px; } .pz-sw small { font-size: 11px; padding: 2px 6px; } }
+@media (prefers-reduced-motion: reduce) { [data-pz] { opacity: 1; transform: none; filter: none; } }
+
+/* Questions */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { border-radius: 18px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); transition: box-shadow .3s, background-color .3s; }
+.faq details[open] { background: #fff8f2; box-shadow: 0 0 0 1px #f6d9c3; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; cursor: pointer; list-style: none; font-weight: 500; font-size: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f1efec; color: var(--ink); font-size: 18px; font-weight: 400; transition: transform .35s var(--ease), background-color .3s, color .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--or); color: #fff; }
+.faq p { padding: 0 22px 20px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+
+/* Fin */
+.final { padding: 30px 0 40px; }
+.final-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; padding: 64px; border-radius: 32px; background: radial-gradient(60% 90% at 0% 100%, rgba(238,103,22,.45), transparent 60%), linear-gradient(160deg, #3a3532, #1b1917 60%); color: #fff; min-height: 460px; }
+.final-card h2 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.05em; }
+.final-card p { margin-top: 18px; max-width: 40ch; color: rgba(255,255,255,.72); font-size: 17px; }
+.final-card .cta { margin-top: 30px; }
+.final-card .btn-line { background: rgba(255,255,255,.1); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+.mail { display: block; margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.6); user-select: all; }
+.final-ph { position: relative; height: 100%; min-height: 340px; perspective: 1200px; }
+.final-ph .phone { position: absolute; right: 6%; top: 50%; width: 240px; transform: translateY(-48%) rotateX(36deg) rotateZ(-22deg) rotateY(8deg); box-shadow: -40px 60px 80px -30px rgba(0,0,0,.6); }
+.foot { padding: 30px 0 50px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; font-size: 13.5px; color: var(--muted); }
+.foot-in nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.foot-in a:hover { color: var(--ink); }
+
+/* Ordinateur moyen et téléphone */
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .bar-in { justify-content: space-between; }
+  .hero { padding: 120px 0 40px; }
+  .hero-grid, .final-card { grid-template-columns: 1fr; }
+  .hero-ph { min-height: 560px; }
+  .hero-ph .phone { width: 250px; }
+  .story-grid { grid-template-columns: 1fr; gap: 10px; align-content: center; }
+  .story-ph { order: -1; }
+  .story-ph .phone { width: min(210px, 50vw); }
+  .story-glow { width: 340px; height: 340px; }
+  .steps { min-height: 230px; }
+  .dashes { justify-content: center; }
+  .step { inset: 24px 0 auto 0; text-align: center; }
+  .step p { margin-inline: auto; font-size: 15.5px; margin-top: 10px; }
+  .step h2 { font-size: clamp(26px, 7vw, 40px); margin-top: 8px; }
+  .step ul { display: none; }
+  .how, .plans { grid-template-columns: 1fr; }
+  .plan.best.in { transform: none; }
+  .final-card { padding: 40px 26px 0; }
+  .final-ph { min-height: 300px; }
+  .final-ph .phone { right: auto; left: 50%; width: 200px; margin-left: -100px; }
+  .sec { padding: 90px 0; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero h1 { font-size: 44px; }
+  .cta .btn { flex: 1 1 100%; }
+  .hero-ph { min-height: 520px; }
+  .f1 { left: -2%; } .f2 { right: -2%; } .f3 { display: none; }
+  .dive-t { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hl path { stroke-dashoffset: 0; }
+  [data-rv] { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz.png" alt="REPZ" /></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#fonctions">Fonctionnalités</a>
+      <a href="#etapes">Comment ça marche</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="#essayer">Essayer REPZ</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Héros ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i>Lancement</i> Toutes les fonctionnalités gratuites</span>
+        <h1>Vos élèves suivis, <span class="hl">vraiment<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 70 6, 150 4, 296 14" /></svg></span> chaque jour.</h1>
+        <p class="lead">REPZ réunit programmes, repas, fiches du jour, messages et paiements dans une seule app. Vous voyez qui avance, qui décroche, et vous agissez au bon moment.</p>
+        <div class="cta">
+          <span class="btn btn-ink store" role="img" aria-label="Bientôt sur l'App Store">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
+            <span><small>Bientôt sur</small><b>App Store</b></span>
+          </span>
+          <a class="btn btn-or" href="#essayer">Recevoir mon accès
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="reassure">
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Sans carte bancaire</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Gratuit pour vos élèves</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-ph">
+          <div class="phone"><div class="scr"><img src="img/app-fiche.jpg" alt="Fiche du jour d'une élève dans REPZ : sommeil, énergie, poids et séance" /></div></div>
+          <div class="float f1" aria-hidden="true">Fiche du jour<b>Remplie <em>08:12</em></b></div>
+          <div class="float f2" aria-hidden="true">Séance de jambes<b>Terminée <em>52 min</em></b></div>
+          <div class="float f3" aria-hidden="true">Nouveau message<b>Coach, j'ai fini !</b></div>
+        </div>
+        <p class="cap">Captures de l'app avec des élèves de démonstration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Récit au défilement : le téléphone reste, les écrans changent ===== -->
+  <section class="story" id="fonctions" aria-label="Fonctionnalités">
+    <div class="story-pin">
+      <div class="wrap story-grid">
+        <div class="steps">
+          <div class="dashes" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <article class="step on">
+            <span class="eyebrow">01 · Élèves</span>
+            <h2>Tous vos élèves, sur un seul écran.</h2>
+            <p>Ceux qui demandent votre attention remontent en haut : fiche non remplie, séance manquée, élève sans programme.</p>
+            <ul><li>Dernière activité de chaque élève</li><li>Courbe de poids sur 30 jours</li><li>Recherche et filtres en un geste</li></ul>
+          </article>
+          <article class="step">
+            <span class="eyebrow">02 · Programmes et modèles</span>
+            <h2>Créez un modèle une fois, servez-vous-en pour tous.</h2>
+            <p>Enregistrez vos programmes comme modèles, puis appliquez-les à un nouvel élève en un geste et ajustez ce qu'il faut. 873 exercices illustrés pour les construire.</p>
+            <ul><li>Modèles de programme : prise de muscle, sèche, remise en forme…</li><li>Charges notées par l'élève pendant la séance</li><li>Historique de chaque exercice</li></ul>
+          </article>
+          <article class="step">
+            <span class="eyebrow">03 · Nutrition</span>
+            <h2>Des repas qui suivent l'objectif.</h2>
+            <p>Calories et macros calculées automatiquement. Jours ON et OFF, semaine personnalisée et choix laissés à l'élève.</p>
+            <ul><li>Modèles de plans repas réutilisables</li><li>Recettes et aliments prêts à l'emploi</li><li>L'élève coche ce qu'il a mangé</li></ul>
+          </article>
+          <article class="step">
+            <span class="eyebrow">04 · Paiements</span>
+            <h2>Savoir qui a payé, sans tableur.</h2>
+            <p>Chaque abonnement et chaque échéance au même endroit. Les retards se voient tout de suite.</p>
+            <ul><li>Montant encaissé du mois</li><li>Relances en un geste</li><li>Paiement en ligne <span class="soon">bientôt</span></li></ul>
+          </article>
+        </div>
+        <div class="story-ph">
+          <div class="story-glow" aria-hidden="true"></div>
+          <div class="phone"><div class="scr">
+            <img class="on" src="img/app-eleves.jpg" alt="Liste des élèves dans REPZ" />
+            <img src="img/app-programme.jpg" alt="Programme d'entraînement dans REPZ" loading="lazy" />
+            <img src="img/app-nutrition.jpg" alt="Plan nutrition dans REPZ" loading="lazy" />
+            <img src="img/app-paiements.jpg" alt="Suivi des paiements dans REPZ" loading="lazy" />
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Plongée dans l'écran ===== -->
+  <section class="dive" aria-label="Tout votre coaching dans la poche">
+    <div class="dive-pin">
+      <p class="dive-t">Et maintenant, entrez dans l'app.</p>
+      <div class="phone" aria-hidden="true"><div class="scr"></div></div>
+      <div class="dive-big">
+        <h2>Tout votre coaching,<br />dans la poche.</h2>
+        <p>Pour vous et pour vos élèves : une seule app, les mêmes informations, au même moment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Comment ça marche ===== -->
+  <section class="sec" id="etapes">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-rv>Comment ça marche</span>
+        <h2 data-rv style="--d:.06s">Prêt en trois étapes.</h2>
+      </div>
+      <div class="how">
+        <article data-rv data-demo="create">
+          <div class="demo" aria-hidden="true">
+            <div class="lbl">Nom de votre espace</div>
+            <div class="field"><span class="typed"></span><span class="caret"></span></div>
+            <div class="chips"><span class="chip2 or">Prise de muscle</span><span class="chip2">89 € / mois</span><span class="chip2">3 modèles</span></div>
+            <div class="mk">Créer mon espace</div>
+          </div>
+          <span class="n" aria-hidden="true">01</span>
+          <h3>Créez votre espace</h3><p>Votre compte coach, vos tarifs et vos modèles de programme et de repas, prêts à réutiliser.</p>
+        </article>
+        <article data-rv style="--d:.08s" data-demo="invite">
+          <div class="demo" aria-hidden="true">
+            <div class="lbl">Invitation de <span class="inv-name">Zoé</span></div>
+            <div class="inv"><span class="code">····-····</span><span class="cp">Envoyer</span></div>
+            <div class="inv-sent">✓ Envoyée par e-mail avec le lien de l'app</div>
+            <div class="joined"><div class="who"><i class="inv-ini">ZG</i><b class="inv-who">Zoé</b><span>a rejoint votre espace</span></div></div>
+          </div>
+          <span class="n" aria-hidden="true">02</span>
+          <h3>Invitez vos élèves</h3><p>Chaque élève reçoit son code personnel par e-mail ou message. Il ouvre l'app, saisit son code : il est relié à vous.</p>
+        </article>
+        <article data-rv style="--d:.16s" data-demo="feed">
+          <div class="demo" aria-hidden="true"><div class="feed"></div></div>
+          <span class="n" aria-hidden="true">03</span>
+          <h3>Suivez au quotidien</h3><p>Fiches, séances, repas et messages arrivent au même endroit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tout ce qui est inclus ===== -->
+  <section class="sec" style="padding-top:10px" aria-labelledby="inclus">
+    <div class="wrap head" style="margin-bottom:40px">
+      <span class="eyebrow" data-rv>Inclus</span>
+      <h2 id="inclus" data-rv style="--d:.06s">Petits gestes, <span class="mute">gros suivi.</span></h2>
+    </div>
+    <div class="marq" data-rv>
+      <div class="marq-row" id="row1"></div>
+      <div class="marq-row rev" id="row2"></div>
+    </div>
+  </section>
+
+  <!-- ===== Tarifs (d'après « Pricing section », 21st.dev) ===== -->
+  <section class="pz" id="tarifs">
+    <div class="wrap">
+      <div class="pz-head">
+        <h2 data-pz style="--i:0">Des formules qui suivent votre <span class="pz-hl" data-pz style="--i:1">coaching</span></h2>
+        <p data-pz style="--i:2">Choisissez selon votre nombre d'élèves. Vos élèves utilisent l'app gratuitement, et vous changez de formule quand vous voulez.</p>
+      </div>
+      <div data-pz style="--i:3">
+        <div class="pz-sw" role="group" aria-label="Période de facturation" id="pzSw">
+          <span class="pz-th" aria-hidden="true"></span>
+          <button type="button" data-p="m" aria-pressed="true">Mensuel</button>
+          <button type="button" data-p="y" aria-pressed="false">Annuel <small>2 mois offerts</small></button>
+        </div>
+        <p class="pz-launch"><i>Lancement</i>Tout est gratuit pendant le lancement. Ces prix s'appliqueront ensuite.</p>
+      </div>
+      <div class="pz-grid">
+        <div data-pz style="--i:4">
+          <article class="pz-card" data-m="19,99" data-y="199,90" data-ym="16,66">
+            <div class="pz-top"><h3>Starter</h3></div>
+            <p class="pz-desc">Pour démarrer avec vos premiers élèves.</p>
+            <div class="pz-price"><span class="pz-amt" aria-hidden="true"></span><span class="pz-cur" aria-hidden="true">€</span><span class="pz-per" aria-hidden="true">/ mois</span><span class="sr pz-sr"></span></div>
+            <p class="pz-bill">Facturé chaque mois</p>
+            <a class="pz-btn" href="#essayer">Commencer<span class="arr"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <ul class="pz-feat"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Jusqu'à 10 élèves</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>5 modèles de programme</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>4 semaines d'historique</li></ul>
+            <div class="pz-inc"><h4>Inclus :</h4><ul><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Programmes et 873 exercices</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Nutrition et fiche du jour</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Messagerie, agenda, Apple Santé</span></li></ul></div>
+          </article>
+        </div>
+        <div data-pz style="--i:5">
+          <article class="pz-card pop" data-m="29,99" data-y="299,90" data-ym="24,99">
+            <div class="pz-top"><h3>Pro</h3><span class="pz-badge">Recommandé</span></div>
+            <p class="pz-desc">Le meilleur choix pour un coaching qui grandit.</p>
+            <div class="pz-price"><span class="pz-amt" aria-hidden="true"></span><span class="pz-cur" aria-hidden="true">€</span><span class="pz-per" aria-hidden="true">/ mois</span><span class="sr pz-sr"></span></div>
+            <p class="pz-bill">Facturé chaque mois</p>
+            <a class="pz-btn" href="#essayer">Commencer<span class="arr"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <ul class="pz-feat"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Jusqu'à 30 élèves</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Modèles illimités</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>Historique complet</li></ul>
+            <div class="pz-inc"><h4>Tout Starter, plus :</h4><ul><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Messages automatiques</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Export PDF des bilans</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Paiements automatiques <span class="soon">bientôt</span></span></li></ul></div>
+          </article>
+        </div>
+        <div data-pz style="--i:6">
+          <article class="pz-card" data-m="49,99" data-y="499,90" data-ym="41,66">
+            <div class="pz-top"><h3>Business</h3></div>
+            <p class="pz-desc">Pour les structures et les coachs très suivis.</p>
+            <div class="pz-price"><span class="pz-amt" aria-hidden="true"></span><span class="pz-cur" aria-hidden="true">€</span><span class="pz-per" aria-hidden="true">/ mois</span><span class="sr pz-sr"></span></div>
+            <p class="pz-bill">Facturé chaque mois</p>
+            <a class="pz-btn" href="#essayer">Commencer<span class="arr"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <ul class="pz-feat"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Jusqu'à 100 élèves</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Modèles illimités</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>Historique complet</li></ul>
+            <div class="pz-inc"><h4>Tout Pro, plus :</h4><ul><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Alertes, résumé du matin, bilan de la semaine</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Statistiques financières</span></li><li><span class="pz-ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/></svg></span><span>Votre marque dans l'app de vos élèves</span></li></ul></div>
+          </article>
+        </div>
+      </div>
+      <div class="pz-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+      <p class="pz-fine">Prix TTC. Sans engagement.</p>
+    </div>
+  </section>
+
+  <!-- ===== Questions ===== -->
+  <section class="sec" id="faq" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-rv>Questions</span>
+        <h2 data-rv style="--d:.06s">Les bonnes questions.</h2>
+        <p data-rv style="--d:.1s">Une autre question ? Écrivez à support@repzcoach.app, réponse sous 24 h.</p>
+      </div>
+      <div class="faq" data-rv>
+        <details open><summary>Est-ce que mes élèves doivent payer ?</summary><p>Non. Seul le coach a un abonnement. Vos élèves utilisent REPZ gratuitement et rejoignent votre espace avec le code personnel que vous leur envoyez.</p></details>
+        <details><summary>C'est vraiment gratuit en ce moment ?</summary><p>Oui. Pendant le lancement, tout est gratuit, sans carte bancaire. Avant la fin du lancement, vous serez prévenu et pourrez choisir une formule, ou arrêter.</p></details>
+        <details><summary>Je peux réutiliser mes programmes ?</summary><p>Oui. Enregistrez n'importe quel programme ou plan repas comme modèle, puis appliquez-le à un autre élève en un geste. Vous ne modifiez ensuite que ce qui change pour lui : jours d'entraînement, charges, calories.</p></details>
+        <details><summary>Sur quels appareils ça marche ?</summary><p>Sur iPhone, pour vous et vos élèves. Une version pour ordinateur est en préparation, pratique pour préparer vos programmes sur grand écran.</p></details>
+        <details><summary>Je suis élève, comment rejoindre mon coach ?</summary><p>Votre coach vous envoie une invitation par e-mail ou message, avec votre code personnel. Ouvrez REPZ, créez un compte « Client » et saisissez ce code : votre espace est relié au sien. Votre coach peut aussi vous ajouter avec votre adresse e-mail.</p></details>
+        <details><summary>J'ai oublié mon mot de passe</summary><p>Sur l'écran de connexion, touchez « Mot de passe oublié ? », saisissez votre adresse et ouvrez le lien reçu par e-mail.</p></details>
+        <details><summary>Comment supprimer mon compte ?</summary><p>Dans l'application : Réglages, puis « Supprimer mon compte ». Pour un coach, toutes ses données et celles de ses élèves sont effacées.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Fin ===== -->
+  <section class="final" id="essayer">
+    <div class="wrap">
+      <div class="final-card" data-rv>
+        <div>
+          <h2>Votre premier élève sur REPZ, dès aujourd'hui.</h2>
+          <p>Gratuit pendant le lancement. Écrivez-nous et recevez votre accès dans la journée.</p>
+          <div class="cta">
+            <a class="btn btn-or" href="mailto:contact@repzcoach.app?subject=Je%20veux%20essayer%20REPZ">Recevoir mon accès
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="btn btn-line" href="#tarifs">Voir les tarifs</a>
+          </div>
+          <span class="mail">contact@repzcoach.app</span>
+        </div>
+        <div class="final-ph" aria-hidden="true">
+          <div class="phone"><div class="scr"><img src="img/app-programme.jpg" alt="" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz.png" alt="REPZ" /></a>
+    <nav aria-label="Liens du pied de page">
+      <a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="coach.html">Espace coach</a>
+      <a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+    <span>© 2026 REPZ · Conçue en France</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+  // Apparition au défilement
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-rv]').forEach(function (el) { io.observe(el); });
+
+  // Bandeau des fonctionnalités
+  var ic = function (d) { return '<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg></span>'; };
+  var A = [
+    ['<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/>', 'Fiche du jour'],
+    ['<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>', '873 exercices illustrés'],
+    ['<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', 'Modèles de programme'],
+    ['<path d="M12 21c-4 0-7-3-7-7 0-3 2-6 4-6 1.2 0 2 .6 3 .6s1.8-.6 3-.6c2 0 4 3 4 6 0 4-3 7-7 7z"/>', 'Calories calculées'],
+    ['<path d="M20 15a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2z"/>', 'Messagerie'],
+    ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 'Agenda'],
+    ['<path d="M4 19h16M7 16l4-5 3 3 5-7"/>', 'Courbes de poids'],
+    ['<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/>', 'Photos de progression']
+  ];
+  var B = [
+    ['<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>', 'Apple Santé'],
+    ['<path d="M4 6h16M4 12h16M4 18h10"/>', 'Modèles de plans repas'],
+    ['<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>', 'Suivi des paiements'],
+    ['<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/>', 'Bilans PDF'],
+    ['<path d="M6 16V11a6 6 0 1112 0v5l2 2H4z"/><path d="M10 21h4"/>', 'Alertes de suivi'],
+    ['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', 'Rappel de séance'],
+    ['<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/>', 'Défis entre élèves'],
+    ['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>', 'Assistant IA', 'bientôt']
+  ];
+  var fill = function (id, L) {
+    var h = L.map(function (x) { return '<span class="tag">' + ic(x[0]) + x[1] + (x[2] ? ' <small>' + x[2] + '</small>' : '') + '</span>'; }).join('');
+    var el = document.getElementById(id); el.innerHTML = h + h;
+    el.querySelectorAll('.tag').forEach(function (t, i) { if (i >= L.length) t.setAttribute('aria-hidden', 'true'); });
+  };
+  fill('row1', A); fill('row2', B);
+
+  // Récit : étape active et légère rotation du téléphone
+  var story = document.querySelector('.story'), steps = story.querySelectorAll('.step'),
+      shots = story.querySelectorAll('.scr img'), dashes = story.querySelectorAll('.dashes i'),
+      sph = story.querySelector('.story-ph .phone'), cur = -1;
+  // Plongée : le téléphone grandit jusqu'à remplir l'écran
+  var dive = document.querySelector('.dive'), dph = dive.querySelector('.phone'),
+      dt = dive.querySelector('.dive-t'), big = dive.querySelector('.dive-big');
+
+  function progress(el) {
+    var r = el.getBoundingClientRect();
+    return clamp(-r.top / (r.height - innerHeight), 0, 1);
+  }
+  function frame() {
+    var p = progress(story), i = Math.min(3, Math.floor(p * 4));
+    if (i !== cur) {
+      cur = i;
+      steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      shots.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      dashes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    }
+    if (!reduce) {
+      sph.style.setProperty('--ry', (-10 + p * 20).toFixed(2) + 'deg');
+      sph.style.setProperty('--rx', (4 - p * 6).toFixed(2) + 'deg');
+    }
+
+    var q = progress(dive);
+    var w = dph.offsetWidth, h = dph.offsetHeight;
+    var full = Math.max(innerWidth / (w - 24), innerHeight / (h - 24)) * 1.08;
+    var g = reduce ? (q > .5 ? 1 : 0) : ease(clamp((q - .12) / .5, 0, 1));
+    dph.style.transform = 'translateY(' + ((1 - g) * 40).toFixed(1) + 'px) scale(' + (1 + (full - 1) * g).toFixed(3) + ')';
+    dt.style.opacity = (1 - clamp(q / .18, 0, 1)).toFixed(3);
+    var b = clamp((q - .58) / .18, 0, 1);
+    big.style.opacity = b.toFixed(3);
+    big.style.transform = 'translateY(' + ((1 - b) * 30).toFixed(1) + 'px)';
+  }
+  var ticking = false;
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+
+
+  // Démos animées des étapes (exemples avec des élèves de démonstration)
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function inView(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+  document.querySelectorAll('.how article').forEach(function (a) {
+    a.addEventListener('pointermove', function (e) { var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+  var dCreate = document.querySelector('[data-demo=create]');
+  (async function create() {
+    var t = dCreate.querySelector('.typed'), f = dCreate.querySelector('.field'), ch = dCreate.querySelectorAll('.chip2'), b = dCreate.querySelector('.mk'), txt = 'Coaching Zoé Martin';
+    if (reduce) { t.textContent = txt; ch.forEach(function (c) { c.classList.add('on'); }); return; }
+    while (true) {
+      if (!inView(dCreate)) { await wait(600); continue; }
+      t.textContent = ''; ch.forEach(function (c) { c.classList.remove('on'); }); b.classList.remove('done'); b.textContent = 'Créer mon espace';
+      f.classList.add('focus'); await wait(500);
+      for (var i = 1; i <= txt.length; i++) { t.textContent = txt.slice(0, i); await wait(70 + Math.random() * 60); }
+      f.classList.remove('focus');
+      for (var k = 0; k < ch.length; k++) { await wait(320); ch[k].classList.add('on'); }
+      await wait(600); b.classList.add('press'); await wait(180); b.classList.remove('press');
+      b.classList.add('done'); b.textContent = '✓ Espace créé'; await wait(2400);
+    }
+  })();
+  var dInv = document.querySelector('[data-demo=invite]');
+  (async function invite() {
+    var inv = dInv.querySelector('.inv'), code = dInv.querySelector('.code'), cp = dInv.querySelector('.cp'), sent = dInv.querySelector('.inv-sent'),
+        who = dInv.querySelector('.who'), nm = dInv.querySelector('.inv-name'), wn = dInv.querySelector('.inv-who'), ini = dInv.querySelector('.inv-ini');
+    var P = [['Zoé', 'ZG', 'K7M4-QX9P'], ['Adam', 'AB', 'P3XR-8HWN'], ['Léa', 'LM', 'T9KD-4MZE']], AL = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', k = 0;
+    if (reduce) { code.textContent = P[0][2]; sent.classList.add('on'); who.classList.add('on'); return; }
+    while (true) {
+      if (!inView(dInv)) { await wait(600); continue; }
+      var p = P[k++ % P.length];
+      nm.textContent = wn.textContent = p[0]; ini.textContent = p[1];
+      inv.classList.remove('copied'); cp.textContent = 'Envoyer'; sent.classList.remove('on'); who.classList.remove('on');
+      // le code se crée sous vos yeux
+      for (var t = 0; t < 12; t++) { code.textContent = p[2].replace(/[A-Z0-9]/g, function () { return AL[Math.floor(Math.random() * AL.length)]; }); await wait(55); }
+      code.textContent = p[2]; inv.classList.add('copied');
+      await wait(800); cp.style.transform = 'scale(.92)'; await wait(150); cp.style.transform = '';
+      cp.textContent = '✓ Envoyée'; sent.classList.add('on');
+      await wait(1100); who.classList.add('on');
+      await wait(2300);
+    }
+  })();
+  var dFeed = document.querySelector('[data-demo=feed]'), feed = dFeed.querySelector('.feed');
+  var EV = [
+    ['<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/>', 'Zoé a rempli sa fiche', 'Sommeil 7 h 40 · énergie 8/10'],
+    ['<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>', 'Adam a terminé sa séance', 'Haut du corps · 48 min'],
+    ['<path d="M20 15a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2z"/>', 'Nouveau message de Léa', '« Je peux décaler à jeudi ? »'],
+    ['<path d="M12 21c-4 0-7-3-7-7 0-3 2-6 4-6 1.2 0 2 .6 3 .6s1.8-.6 3-.6c2 0 4 3 4 6 0 4-3 7-7 7z"/>', 'Raphaël a coché ses repas', '1 950 kcal sur 2 000'],
+    ['<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>', 'Paiement reçu de Zoé', '89,00 € · décembre']
+  ];
+  var evI = 0;
+  function evEl(e) { var d = document.createElement('div'); d.className = 'ev'; d.innerHTML = '<span class="d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + e[0] + '</svg></span><span><b>' + e[1] + '</b><small>' + e[2] + '</small></span>'; return d; }
+  for (var z = 0; z < 3; z++) feed.appendChild(evEl(EV[(evI++) % EV.length]));
+  if (!reduce) setInterval(function () {
+    if (!inView(dFeed)) return;
+    var last = feed.lastElementChild; last.classList.add('out');
+    setTimeout(function () { last.remove(); feed.insertBefore(evEl(EV[(evI++) % EV.length]), feed.firstChild); }, 380);
+  }, 1900);
+
+  // Tarifs : bascule mensuel / annuel, chiffres qui défilent
+  function rollTo(el, str) {
+    var old = el.dataset.v || '';
+    if (old.replace(/\d/g, '0') !== str.replace(/\d/g, '0')) {
+      el.innerHTML = str.split('').map(function (c, k) {
+        if (!/\d/.test(c)) return '<span class="sp">' + c + '</span>';
+        var start = old.length === str.length && /\d/.test(old[k]) ? old[k] : (old[old.length - (str.length - k)] || '0');
+        if (!/\d/.test(start)) start = '0';
+        return '<span class="dg"><span class="st" style="transform:translateY(-' + start + 'em)"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>';
+      }).join('');
+      void el.offsetWidth;
+    }
+    var sts = el.querySelectorAll('.st'), di = 0;
+    str.split('').forEach(function (c) { if (/\d/.test(c)) { sts[di++].style.transform = 'translateY(-' + c + 'em)'; } });
+    el.dataset.v = str;
+  }
+  var sw = document.getElementById('pzSw'), th = sw.querySelector('.pz-th'), sbtn = sw.querySelectorAll('button');
+  function setP(b) {
+    sbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    th.style.width = b.offsetWidth + 'px';
+    th.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)';
+    var y = b.dataset.p === 'y';
+    document.querySelectorAll('.pz-card').forEach(function (c) {
+      var v = y ? c.dataset.y : c.dataset.m;
+      rollTo(c.querySelector('.pz-amt'), v);
+      c.querySelector('.pz-per').textContent = y ? '/ an' : '/ mois';
+      c.querySelector('.pz-sr').textContent = v + (y ? ' € par an' : ' € par mois');
+      c.querySelector('.pz-bill').innerHTML = y ? 'Soit ' + c.dataset.ym + ' € par mois <s>' + c.dataset.m + ' €</s>' : 'Facturé chaque mois';
+    });
+  }
+  sbtn.forEach(function (b) { b.addEventListener('click', function () { setP(b); }); });
+  setP(sbtn[0]);
+  addEventListener('resize', function () { setP(sw.querySelector('[aria-pressed=true]')); });
+  var pio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { document.querySelectorAll('[data-pz]').forEach(function (el) { el.classList.add('in'); }); pio.disconnect(); } });
+  }, { threshold: .12 });
+  pio.observe(document.getElementById('tarifs'));
+  // Cartes de prix qui pivotent avec la souris
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.pz-card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add('tilt');
+        c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+        c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      c.addEventListener('pointerleave', function () { c.classList.remove('tilt'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+  // Onde au clic sur les boutons
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.pz-btn, .btn'); if (!b || b.classList.contains('store')) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
+    s.className = 'rip'; s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    b.appendChild(s); setTimeout(function () { s.remove(); }, 650);
+  });
+  // Téléphone : commencer sur la carte Pro et suivre la carte visible
+  var pg = document.querySelector('.pz-grid'), pdots = document.querySelectorAll('.pz-dots i');
+  function pzCenter() { if (pg.scrollWidth > pg.clientWidth) { var c = pg.children[1]; pg.scrollLeft = c.offsetLeft - (pg.clientWidth - c.offsetWidth) / 2; } }
+  pzCenter(); addEventListener('load', pzCenter);
+  pg.addEventListener('scroll', function () {
+    var mid = pg.scrollLeft + pg.clientWidth / 2, best = 0, bd = 1e9;
+    Array.prototype.forEach.call(pg.children, function (c, k) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+    pdots.forEach(function (d, k) { d.classList.toggle('on', k === best); });
+  }, { passive: true });
+})();
+</script>
+</body>
 </html>
