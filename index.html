@@ -51,7 +51,7 @@ p { margin: 0; }
 /* Barre du haut */
 .bar { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; }
 .bar-in { display: flex; align-items: center; gap: 24px; height: 58px; padding: 0 10px 0 16px; border-radius: 18px; background: rgba(255,255,255,.78); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 0 0 1px rgba(20,19,18,.06), 0 8px 24px -14px rgba(20,19,18,.25); }
-.brand img { height: 26px; width: auto; mix-blend-mode: multiply; }
+.brand img { height: 26px; width: auto; }
 .nav { display: flex; gap: 4px; margin-right: auto; }
 .nav a { font-size: 14px; color: var(--muted); padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
 .nav a:hover { color: var(--ink); background: rgba(20,19,18,.04); }
@@ -338,6 +338,7 @@ p { margin: 0; }
   .hero-ph { min-height: 520px; }
   .f1 { left: -2%; } .f2 { right: -2%; } .f3 { display: none; }
   .dive-t { font-size: 18px; }
+  .dive { height: 190vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -350,7 +351,7 @@ p { margin: 0; }
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz.png" alt="REPZ" /></a>
+    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz-t.png" alt="REPZ" /></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#fonctions">Fonctionnalités</a>
       <a href="#etapes">Comment ça marche</a>
@@ -598,7 +599,7 @@ p { margin: 0; }
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz.png" alt="REPZ" /></a>
+    <a class="brand" href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz-t.png" alt="REPZ" /></a>
     <nav aria-label="Liens du pied de page">
       <a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="coach.html">Espace coach</a>
       <a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="mentions-legales.html">Mentions légales</a>
@@ -676,10 +677,12 @@ p { margin: 0; }
     var q = progress(dive);
     var w = dph.offsetWidth, h = dph.offsetHeight;
     var full = Math.max(innerWidth / (w - 24), innerHeight / (h - 24)) * 1.08;
-    var g = reduce ? (q > .5 ? 1 : 0) : ease(clamp((q - .12) / .5, 0, 1));
+    // Téléphone : section plus courte, le texte arrive dès que l'écran est rempli (pas de longue zone orange vide).
+    var small = innerWidth < 560, gS = small ? .04 : .12, gL = small ? .36 : .5, bS = small ? .38 : .58, bL = small ? .14 : .18;
+    var g = reduce ? (q > .5 ? 1 : 0) : ease(clamp((q - gS) / gL, 0, 1));
     dph.style.transform = 'translateY(' + ((1 - g) * 40).toFixed(1) + 'px) scale(' + (1 + (full - 1) * g).toFixed(3) + ')';
-    dt.style.opacity = (1 - clamp(q / .18, 0, 1)).toFixed(3);
-    var b = clamp((q - .58) / .18, 0, 1);
+    dt.style.opacity = (1 - clamp(q / (small ? .1 : .18), 0, 1)).toFixed(3);
+    var b = clamp((q - bS) / bL, 0, 1);
     big.style.opacity = b.toFixed(3);
     big.style.transform = 'translateY(' + ((1 - b) * 30).toFixed(1) + 'px)';
   }
