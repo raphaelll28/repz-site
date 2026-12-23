@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return u}});var t=r(d[0]);r(d[1]);var c=r(d[2]),n=r(d[3]);function u(){const{doc:u}=(0,t.useLocalSearchParams)();return(0,n.jsx)(c.LegalScreen,{doc:u??'cgu'})}},862,[884,12,1020,6]);
