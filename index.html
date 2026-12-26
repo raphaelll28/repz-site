@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0}html{background:#ead9bf;scroll-padding-top:70px}body{font:500 17px/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:#24170f;-webkit-font-smoothing:antialiased}
 #r{height:760vh;position:relative}#v{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.s{position:absolute;left:0;top:0;width:1440px;height:816px;transform-origin:0 0;will-change:transform}.s>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s{position:absolute;left:0;top:0;width:1440px;height:816px;transform-origin:0 0;}
 .mur{position:absolute;inset:0;-webkit-mask:url(img/bureau/mur.png) 0 0/100% 100%;mask:url(img/bureau/mur.png) 0 0/100% 100%;mix-blend-mode:multiply}
 .mot{position:absolute;left:50%;top:128px;transform:translateX(-50%);font-weight:800;font-size:276px;line-height:.9;letter-spacing:-.05em;color:#f0610f;white-space:nowrap}
 .tapis{position:absolute;left:698px;top:616px;transform:translateX(-50%);text-align:center;font-weight:800;font-size:66px;line-height:.92;letter-spacing:-.05em;color:#e4570a;mix-blend-mode:multiply;white-space:nowrap}
@@ -20,6 +20,10 @@
 @media(max-aspect-ratio:1/1){.mot{font-size:88px;top:222px;left:672px}.sous{display:block;bottom:2.5vh}.sous p{font-size:26px}.sous span{display:block;margin-top:3px}.g h2{left:6vw;right:6vw;top:12vh;width:auto;text-align:center}.g p{left:8vw;right:8vw;width:auto;max-width:none;top:calc(12vh + 46px);text-align:center}.g h2 br{display:none}.et{font-size:12px;padding:7px 11px}.et:nth-of-type(1){left:612px!important;top:150px!important}.et:nth-of-type(2){left:784px!important;top:150px!important}.et:nth-of-type(3){left:612px!important;top:192px!important}.et:nth-of-type(4){left:784px!important;top:192px!important}.tapis{font-size:52px}}
 @media(prefers-reduced-motion:reduce){#r{height:300vh}}
 
+#bord{display:none}
+:root{--b:calc(100lvh - 100svh)}.ph{position:absolute;left:0;top:0;width:100%;height:100%;display:block}.mo{display:none}.vo{position:absolute;inset:0;overflow:hidden}
+.act .s,.act #e,.act .vo{will-change:transform}.act #N2,.act #Am,.act .c{will-change:opacity}.dort{visibility:hidden}.dort *{visibility:hidden!important}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 a{color:inherit}:focus-visible{outline:3px solid #c24600;outline-offset:3px;border-radius:6px}
 header{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;gap:34px;padding:16px 4vw;transition:transform .35s cubic-bezier(.3,.7,.2,1),background-color .25s}
@@ -27,7 +31,7 @@ header.plein{background:#ead9bf}header.haut{transform:translateY(-101%)}header>a
 nav a{text-decoration:none;font-weight:600;font-size:16px}header nav{display:flex;gap:28px;background:#fffaf2;border-radius:99px;padding:5px 24px}header nav a{padding:8px 0;background:linear-gradient(#d94f05,#d94f05) 0 100%/0 2px no-repeat;transition:background-size .3s}header nav a:hover{background-size:60% 2px}
 .b{display:inline-block;background:#24170f;color:#fffaf2;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:99px;white-space:nowrap;transition:background-color .2s}.b:hover{background:#c24600}
 #mb{display:none;background:none;border:0;font:600 16px "Bricolage Grotesque",sans-serif;color:inherit;padding:12px 4px;cursor:pointer}
-#o{height:320vh;position:relative}#ov,#nv{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#o{height:320vh;position:relative}#ov,#nv{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 #ec{position:absolute;overflow:hidden;background:#fff}#ec img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 .gros{font-weight:800;letter-spacing:-.05em;line-height:.93;font-size:clamp(42px,6.6vw,104px);text-wrap:balance}
 #ot{position:absolute;left:4vw;right:4vw;top:8.5vh;text-align:center;color:#c94a04}
@@ -51,27 +55,27 @@ section{padding:clamp(84px,11vw,170px) 4vw}.in{max-width:1240px;margin:auto}
 #n{height:260vh;position:relative}#N2,#n .nuit{opacity:0}#n .nuit{mix-blend-mode:normal}#n .nuit .mot{color:#f4752a}#n .mot{font-size:222px;top:148px}
 #en{position:absolute;overflow:hidden;background:#f6f5f4}#en img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .fi{position:absolute;left:4vw;right:4vw;bottom:5vh;color:#fffaf2;display:flex;justify-content:space-between;align-items:end;gap:30px}.fi p{font-size:clamp(23px,2.5vw,38px);line-height:1.08;letter-spacing:-.035em;font-weight:600;max-width:17em}.fi .b{background:#f4752a;color:#24170f;font-size:18px;padding:17px 28px}.fi .b:hover{background:#fffaf2}
-footer{background:#1c110a;color:#ead9bf;padding:44px 4vw;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;font-size:16px}footer img{height:46px;display:block;filter:drop-shadow(0 0 .3px #f0610f) drop-shadow(0 0 .3px #f0610f)}footer nav{display:flex;flex-wrap:wrap;gap:12px 26px;margin-right:auto}footer nav a:hover{text-decoration:underline}
+footer{background:#1c110a;color:#ead9bf;padding:44px 4vw;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;font-size:16px}footer img{height:46px;display:block}footer nav{display:flex;flex-wrap:wrap;gap:12px 26px;margin-right:auto}footer nav a:hover{text-decoration:underline}
 @media(max-width:860px){header{gap:14px;padding:12px 5vw}header>a:first-child{padding:3px 13px}header img{height:36px}#mb{display:block}header .b{font-size:15px;padding:11px 17px}header nav{display:none;position:absolute;left:0;right:0;top:100%;background:#ead9bf;border-radius:0;flex-direction:column;gap:0;padding:4px 5vw 22px}header nav a{font-size:25px;letter-spacing:-.03em;padding:13px 0}header.ou{background:#ead9bf}header.ou nav{display:flex}
 section{padding-left:6vw;padding-right:6vw}.duo,.duo+.duo,#faq .in,#etapes li,.fe{grid-template-columns:minmax(0,1fr)}.duo+.duo>div{order:0}.duo p,.ch,#etapes li p{font-size:17px}
 #tarifs{background-size:auto 134%;padding-top:84px;padding-bottom:84px}.fe{gap:26px;max-width:430px}.f:nth-child(n){transform:none}.f:nth-child(2){order:-1}.f>p{min-height:0}
 .fi{display:block;bottom:3.5vh}.fi p{margin-bottom:16px}.fi .b{display:block;text-align:center}footer{display:block}footer nav{margin:22px 0}}
-@media(max-aspect-ratio:1/1){#n .mot{font-size:76px;top:232px;left:672px}#ot{top:15vh}}
+@media(max-aspect-ratio:1/1){.s{width:890px}.s>:not(picture){margin-left:-240px}.s .mur{position:static;margin:0;-webkit-mask:none;mask:none;mix-blend-mode:normal}.s .mur .mot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:16px}#v{background:#5f3a20}#ov{background:#39200e}#nv{background:#5f3a20}.soiree #nv{background:#0d0b0b}#bord{display:block;position:fixed;z-index:15;left:0;right:0;top:0;height:5px;background:#ead9bf;pointer-events:none}.soiree #bord{background:#1c1c25}.nuit{display:none}.mo{display:block}#v,#ov,#nv{height:calc(100vh + 110px);height:calc(100lvh + 110px)}.sous{left:5vw;right:5vw;bottom:calc(122px + var(--b))}.sous,.fi{background:#fffaf2;color:#24170f;padding:15px 20px;border-radius:18px;box-shadow:0 8px 18px rgba(60,30,10,.22)}.fi{left:5vw;right:5vw}#op{bottom:calc(128px + var(--b))}.fi{bottom:calc(122px + var(--b))}#ot{top:15vh}}
 @media(prefers-reduced-motion:reduce){#o,#n{height:auto}*{transition:none!important}}
 </style></head><body>
-<header><a href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz-t.png" alt="REPZ"></a><nav aria-label="Navigation principale"><a href="#fonctions">Fonctionnalités</a><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav><button id="mb" type="button" aria-expanded="false">Menu</button><a class="b" href="/app/?inscription">Essayer REPZ</a></header>
+<header><a href="#top" aria-label="REPZ, accueil"><img src="img/logo-repz-t.png" alt="REPZ"></a><nav aria-label="Navigation principale"><a href="#fonctions">Fonctionnalités</a><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav><button id="mb" type="button" aria-expanded="false">Menu</button><a class="b" href="/app/?inscription">Essayer REPZ</a></header><i id="bord" aria-hidden="true"></i>
 <main id="top">
 <div id="r" aria-label="REPZ sur le bureau du coach"><div id="v">
-<div class="s" id="A"><img src="img/bureau/face.webp" alt="" fetchpriority="high"><div class="mur"><h1 class="mot">Coachez.<span class="sr"> REPZ, l’app de suivi des coachs sportifs</span></h1></div></div>
-<div class="s" id="B" style="clip-path:inset(100% 0 0 0)"><img src="img/bureau/dessus.webp" alt=""><div class="tapis">Tout tient<br>dedans.</div>
+<div class="s" id="A"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-face.webp"><img class="ph" src="img/bureau/face.webp" alt="" fetchpriority="high"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-coachez.webp"><img class="ph mo" id="Am" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" fetchpriority="high"></picture><div class="mur"><h1 class="mot">Coachez.<span class="sr"> REPZ, l’app de suivi des coachs sportifs</span></h1></div></div>
+<div class="vo" id="Bw"><div class="vo" id="Bi"><div class="s" id="B"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-dessus.webp"><img class="ph" src="img/bureau/dessus.webp" alt="" fetchpriority="low"></picture><div class="tapis">Tout tient<br>dedans.</div>
 <span class="et" style="left:392px;top:560px">Le carnet : <b>programmes</b></span><span class="et" style="left:450px;top:322px">Le chrono : <b>séances</b></span><span class="et" style="left:1258px;top:500px">La gourde : <b>nutrition</b></span><span class="et" style="left:1040px;top:690px">Le sifflet : <b>messages</b></span></div>
-<div id="e"><img src="img/app-fiche.jpg" alt="Fiche d'un élève dans REPZ"><img src="img/app-programme.jpg" alt="Programme d'un élève"><img src="img/app-nutrition.jpg" alt="Nutrition d'un élève"></div>
+</div></div><div id="e"><img src="img/bureau/app-fiche.webp" alt="Fiche d'un élève dans REPZ"><img src="img/bureau/app-programme.webp" alt="Programme d'un élève"><img src="img/bureau/app-nutrition.webp" alt="Nutrition d'un élève"></div>
 <div class="sous" id="S"><p>REPZ s’occupe du reste.</p><span>L’app des coachs sportifs,<br>gratuite pendant le lancement</span></div>
 <div class="c g"><h2>Chaque <br>élève.</h2><p>Sommeil, poids, pas, photos : son suivi tient sur une page.</p></div>
 <div class="c g"><h2>Chaque <br>séance.</h2><p>Vous préparez le programme de la semaine, il le retrouve dans son app.</p></div>
 <div class="c g"><h2>Chaque <br>repas.</h2><p>Vous fixez les calories et les macros, puis vous composez ses repas.</p></div>
 </div></div>
-<div id="o"><div id="ov"><div class="s" id="O"><img src="img/bureau/portable.webp" alt="" fetchpriority="low"><div id="ec" style="left:482px;top:248px;width:457px;height:293px;border-radius:5px"><img src="img/desk-eleves.jpg" alt="La liste des élèves dans REPZ sur ordinateur" fetchpriority="low"></div></div>
+<div id="o"><div id="ov"><div class="s" id="O"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-portable.webp"><img class="ph" src="img/bureau/portable.webp" alt="" fetchpriority="low"></picture><div id="ec" style="left:482px;top:248px;width:457px;height:293px;border-radius:5px"><img src="img/desk-eleves.jpg" alt="La liste des élèves dans REPZ sur ordinateur" fetchpriority="low"></div></div>
 <h2 class="gros" id="ot">Vous voyez qui décroche.</h2>
 <p id="op"><span>Séance manquée, fiche vide, élève sans programme&nbsp;: ceux qui ont besoin de vous remontent en premier. Sur téléphone comme sur ordinateur.</span></p></div></div>
 <section id="fonctions"><div class="in">
@@ -93,42 +97,43 @@ section{padding-left:6vw;padding-right:6vw}.duo,.duo+.duo,#faq .in,#etapes li,.f
         <details><summary>Je suis élève, comment rejoindre mon coach ?</summary><p>Votre coach vous envoie une invitation par e-mail ou message, avec votre code personnel. Ouvrez REPZ, créez un compte « Client » et saisissez ce code : votre espace est relié au sien. Votre coach peut aussi vous ajouter avec votre adresse e-mail.</p></details>
         <details><summary>J'ai oublié mon mot de passe</summary><p>Sur l'écran de connexion, touchez « Mot de passe oublié ? », saisissez votre adresse et ouvrez le lien reçu par e-mail.</p></details>
         <details><summary>Comment supprimer mon compte ?</summary><p>Dans l'application : Réglages, puis « Supprimer mon compte ». Pour un coach, toutes ses données et celles de ses élèves sont effacées.</p></details></div></div></section>
-<div id="n"><div id="nv"><div class="s" id="N"><img src="img/bureau/face.webp" alt="" fetchpriority="low"><img src="img/bureau/soir.webp" alt="" id="N2" fetchpriority="low"><div class="mur"><h2 class="mot">À demain.</h2></div><div class="mur nuit" aria-hidden="true"><div class="mot">À demain.</div></div><div id="en" style="left:602.5px;top:334px;width:136px;height:285px;border-radius:12px"><img src="img/app-eleves.jpg" alt="" fetchpriority="low"></div></div>
+<div id="n"><div id="nv"><div class="s" id="N"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-jour.webp"><img class="ph" src="img/bureau/face.webp" alt="" fetchpriority="low"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="img/bureau/m-soir.webp"><img class="ph" id="N2" src="img/bureau/soir.webp" alt="" fetchpriority="low"></picture><div class="mur"><h2 class="mot">À demain.</h2></div><div class="mur nuit" aria-hidden="true"><div class="mot">À demain.</div></div><div id="en" style="left:602.5px;top:334px;width:136px;height:285px;border-radius:12px"><img src="img/bureau/app-eleves.webp" alt="" fetchpriority="low"></div></div>
 <div class="fi"><p>Votre premier élève sur REPZ, dès aujourd’hui. Sans carte bancaire.</p><a class="b" href="/app/?inscription">Créer mon compte</a></div></div></div>
 </main>
 <footer><a href="#top" aria-label="REPZ, haut de page"><img src="img/logo-repz-t.png" alt="REPZ"></a><nav aria-label="Pied de page"><a href="coach.html">Espace coach</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="mentions-legales.html">Mentions légales</a><a href="mailto:contact@repzcoach.app">contact@repzcoach.app</a></nav><span>© 2026 REPZ. Conçue en France.</span></footer>
-<script>
-(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],r=$('#r'),A=$('#A'),B=$('#B'),e=$('#e'),im=$$('#e img'),cs=$$('.c'),S=$('#S'),et=$$('.et'),tp=$('.tapis'),mot=$('.mot');
-const FA={x:602.5,y:334,w:136,h:285},FB={x:631.5,y:283,w:134.5,h:301};            // écran du téléphone dans chaque photo
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},mix=(a,b,t)=>a+(b-a)*t;
-let W,H,p=0,but=0;
-function pose(el,F,z){const co=Math.max(W/1440,H/816),fx=F.x+F.w/2,fy=F.y+F.h/2,port=W<H;
- let tx=port?W/2-fx*co:(W-1440*co)/2,ty=(H-816*co)/2;const k1=H*(port?.56:.76)/F.h,x1=W/2,y1=H*(port?.6:.55);
- const k=co*Math.pow(k1/co,z),u=k1===co?z:(k-co)/(k1-co),cx=mix(tx+fx*co,x1,u),cy=mix(ty+fy*co,y1,u);
- el.style.transform=`translate(${cx-fx*k}px,${cy-fy*k}px) scale(${k})`;el._y=cy-fy*k;el._k=k;return{x:cx-F.w*k/2,y:cy-F.h*k/2,w:F.w*k,h:F.h*k}}
-function dessin(){const za=sm(.05,.24,p),zb=1-sm(.76,.93,p),q=sm(.68,.76,p),a=pose(A,FA,za),b=pose(B,FB,zb);
- B.style.visibility=q>0?'visible':'hidden';B.style.clipPath=q>=1?'none':`inset(${Math.max(0,(H*(1-q)-B._y)/B._k)}px 0 0 0)`;A.style.visibility=q>=1?'hidden':'visible';mot.style.transform=`translate(-50%,${-560*sm(.05,.2,p)}px)`;const R={};for(const k in a)R[k]=mix(a[k],b[k],q);
- e.style.cssText=`width:${R.w}px;height:${R.h}px;transform:translate(${R.x}px,${R.y}px);border-radius:${R.w*mix(.09,.1,q)}px`;
- const n1=sm(.38,.43,p),n2=sm(.54,.59,p);im[1].style.transform=`translateX(${100-100*n1}%)`;im[2].style.transform=`translateX(${100-100*n2}%)`;
+<script>(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const h=$('header'),mb=$('#mb'),A=$('#A'),B=$('#B'),Bw=$('#Bw'),Bi=$('#Bi'),e=$('#e'),im=$$('#e img'),cs=$$('.c'),S=$('#S'),et=$$('.et'),tp=$('.tapis'),mot=$('#A .mot'),Am=$('#Am'),O=$('#O'),op=$('#op'),N=$('#N'),N2=$('#N2'),nj=$('#n .mur'),nn=$('.nuit');
+const secs=['#r','#o','#n'].map($),vues=['#v','#ov','#nv'].map($),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// écran du téléphone dans les deux photos, puis écran de l'ordinateur (repère 1440 × 816)
+const FA={x:602.5,y:334,w:136,h:285},FB={x:631.5,y:283,w:134.5,h:301},LX=[482, 248, 457, 293];
+const cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},li=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let W=0,H=0,HV=0,port=false,OX=0,PW=1440,co=1,w0=1,h0=1,p=[0,0,0],but=[0,0,0],vu=[-1,-1,-1],marche=0,avant=0,der=0;
+// Sur téléphone, les photos sont découpées de x = 240 à 1130 : beaucoup moins de pixels à déplacer.
+const haut=()=>port?44:0;
+const met=(el,x,y,k)=>{el.style.transform=`translate3d(${x+OX*k}px,${y}px,0) scale(${k})`};
+function approche(el,F,z){const fx=F.x+F.w/2,fy=F.y+F.h/2,tx=port?W/2-fx*co:(W-1440*co)/2,ty=(HV-816*co)/2-haut(),k1=H*(port?.56:.76)/F.h,k=co*Math.pow(k1/co,z),u=k1===co?z:(k-co)/(k1-co),x=mix(tx+fx*co,W/2,u)-fx*k,y=mix(ty+fy*co,H*(port?.6:.55),u)-fy*k;met(el,x,y,k);return{x:x+F.x*k,y:y+F.y*k,w:F.w*k,h:F.h*k}}
+function cadre(el,z,cx,cy,k1){const k=co*Math.pow(k1/co,z),u=k===co?z:(k-co)/(k1-co),x=mix(port?W/2:(W-1440*co)/2+cx*co,W/2,u)-cx*k,y=mix((HV-816*co)/2-haut()+cy*co,H*.52,u)-cy*k;met(el,Math.min(-OX*k,Math.max(W-(OX+PW)*k,x)),Math.min(0,Math.max(HV-haut()-816*k,y)),k)}
+function scene1(p){const za=sm(.05,.24,p),zb=1-sm(.76,.93,p),q=sm(.68,.76,p),a=approche(A,FA,za),b=approche(B,FB,zb),d=HV*(1-q);
+ Bw.style.visibility=q>0?'visible':'hidden';Bw.style.transform=`translate3d(0,${d}px,0)`;Bi.style.transform=`translate3d(0,${-d}px,0)`;A.style.visibility=q>=1?'hidden':'visible';
+ if(port)Am.style.opacity=1-sm(.05,.15,p);else mot.style.transform=`translate(-50%,${-560*sm(.05,.2,p)}px)`;
+ e.style.transform=`translate3d(${mix(a.x,b.x,q)}px,${mix(a.y,b.y,q)}px,0) scale(${mix(a.w,b.w,q)/w0},${mix(a.h,b.h,q)/h0})`;
+ im[1].style.transform=`translate3d(${100-100*sm(.38,.43,p)}%,0,0)`;im[2].style.transform=`translate3d(${100-100*sm(.54,.59,p)}%,0,0)`;
  S.style.opacity=1-sm(.03,.09,p);
- [[.22,.37],[.42,.53],[.58,.67]].forEach(([i,o],k)=>{const v=sm(i,i+.04,p)*(1-sm(o-.02,o+.02,p));cs[k].style.opacity=v;cs[k].style.visibility=v>.01?'visible':'hidden';cs[k].style.transform=`translateY(${(1-sm(i,i+.05,p))*34-sm(o-.02,o+.02,p)*34}px)`});
+ [[.22,.37],[.42,.53],[.58,.67]].forEach(([i,o],k)=>{const s=sm(o-.02,o+.02,p),v=sm(i,i+.04,p)*(1-s),c=cs[k].style;c.opacity=v;c.visibility=v>.01?'visible':'hidden';c.transform=`translate3d(0,${(1-sm(i,i+.05,p))*34-s*34}px,0)`});
  et.forEach((x,i)=>{const v=sm(.89+i*.018,.93+i*.018,p);x.style.opacity=v;x.style.transform=`translate(-50%,-50%) scale(${mix(.8,1,v)})`});tp.style.opacity=sm(.86,.92,p)}
-const lu=()=>{but=cl(scrollY/(r.offsetHeight-innerHeight))};let on=0;
-function t(){p+=(but-p)*.13;if(Math.abs(but-p)<.0002){p=but;on=0}dessin();if(on)requestAnimationFrame(t)}
-const go=()=>{lu();if(matchMedia('(prefers-reduced-motion:reduce)').matches){p=but<.33?0:but<.75?.33:1;dessin();return}if(!on){on=1;requestAnimationFrame(t)}};
-const ta=()=>{W=$('#v').clientWidth;H=$('#v').clientHeight;lu();p=but;dessin()};addEventListener('resize',ta);addEventListener('scroll',go,{passive:true});ta();
-window.__p=x=>{scrollTo(0,x*(r.offsetHeight-innerHeight));p=but=x;dessin()}})();
-
-(()=>{const $=q=>document.querySelector(q),h=$('header'),mb=$('#mb'),cl=x=>Math.min(1,Math.max(0,x)),li=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-mb.onclick=()=>mb.setAttribute('aria-expanded',h.classList.toggle('ou'));document.querySelectorAll('header nav a').forEach(a=>a.onclick=()=>{h.classList.remove('ou');mb.setAttribute('aria-expanded',false)});
-const LX=[482, 248, 457, 293];let der=0,cib=[0,0],v=[0,0],on=0;
-const av=e=>{const b=e.getBoundingClientRect();return cl(-b.top/Math.max(1,b.height-innerHeight))};
-function pose(el,z,cx,cy,k1){const W=el.parentNode.clientWidth,H=el.parentNode.clientHeight,co=Math.max(W/1440,H/816),k=co*Math.pow(k1(W,H,co)/co,z),u=k===co?z:(k-co)/(k1(W,H,co)-co),X=W<H?W/2:(W-1440*co)/2+cx*co,Y=(H-816*co)/2+cy*co,x=X+(W/2-X)*u,y=Y+(H*.52-Y)*u;let gx=x-cx*k,gy=y-cy*k;gx=Math.min(0,Math.max(W-1440*k,gx));gy=Math.min(0,Math.max(H-816*k,gy));el.style.transform=`translate(${gx}px,${gy}px) scale(${k})`}
-function dessin(){const z=li(0,.75,v[0]);const pt=innerWidth<innerHeight;pose($('#O'),pt?0:z,LX[0]+LX[2]*(pt?.36+.3*z:.5),LX[1]+LX[3]/2,(W,H,co)=>Math.max(co*(W<H?.62:1.02),Math.min(W*(W<H?.92:.62)/LX[2],H*.52/LX[3])));
- pose($('#N'),0,670.5,476,(W,H,c)=>c*1.001);const s=li(.15,.85,v[1]);$('#N2').style.opacity=s;$('#op').style.opacity=li(.35,.6,v[0]);$('#n .mur').style.opacity=1-s;$('.nuit').style.opacity=s;$('#en').style.filter=`brightness(${1-.12*s})`}
-function t(){let b=0;for(const i of[0,1]){v[i]+=(cib[i]-v[i])*.14;if(Math.abs(cib[i]-v[i])<.0004)v[i]=cib[i];else b=1}dessin();on=b;if(b)requestAnimationFrame(t)}
-function sc(){const y=scrollY;h.classList.toggle('plein',y>innerHeight*.6);if(Math.abs(y-der)>6){h.classList.toggle('haut',y>der&&y>80&&!h.classList.contains('ou'));der=y}
- cib=calme?[1,1]:[av($('#o')),av($('#n'))];if(calme){v=cib;return dessin()}if(!on){on=1;requestAnimationFrame(t)}}
-addEventListener('scroll',sc,{passive:true});addEventListener('resize',()=>{sc();dessin()});sc();dessin();window.__q=()=>{sc();v=[...cib];dessin()};
-const sb=document.querySelectorAll('.sw button');sb.forEach((b,i)=>b.onclick=()=>{sb.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.f').forEach(c=>{const d=c.dataset;c.querySelector('.v').textContent=(i?d.y:d.m)+' €';c.querySelector('.pe').textContent=i?'par an':'par mois';c.querySelector('.so').textContent=i?`Soit ${d.ym} € par mois`:'Facturé chaque mois'})})})();
+function scene2(p){const z=li(0,.75,p);cadre(O,port?0:z,LX[0]+LX[2]*(port?.36+.3*z:.5),LX[1]+LX[3]/2,Math.max(co*1.02,Math.min(W*.62/LX[2],H*.52/LX[3])));op.style.opacity=li(.35,.6,p)}
+function scene3(p){const s=li(.15,.85,p);cadre(N,0,670.5,476,co*1.001);N2.style.opacity=s;if(!port){nj.style.opacity=1-s;nn.style.opacity=s}}
+const sc=[scene1,scene2,scene3];
+function dessin(tout){for(let i=0;i<3;i++)if(tout||p[i]!==vu[i]){sc[i](p[i]);vu[i]=p[i]}}
+function lire(){const nb=secs[2].getBoundingClientRect();secs.forEach((s,i)=>{const b=s.getBoundingClientRect(),on=b.top<H*1.5&&b.bottom>-H*.5;but[i]=cl(-b.top/Math.max(1,b.height-HV));vues[i].classList.toggle('act',on);vues[i].classList.toggle('dort',!on);if(!on)p[i]=but[i]});
+ document.body.classList.toggle('soiree',nb.top<0&&but[2]>.5);if(calme){but[0]=but[0]<.33?0:but[0]<.75?.33:1;but[1]=but[2]=1}}
+function tour(t){const a=1-Math.exp(-Math.min(50,t-avant)/(port?70:110));avant=t;let b=0;for(let i=0;i<3;i++){p[i]+=(but[i]-p[i])*a;if(Math.abs(but[i]-p[i])<.0002)p[i]=but[i];else b=1}dessin();marche=b;if(b)requestAnimationFrame(tour)}
+function defile(){const y=Math.max(0,scrollY);if(Math.abs(y-der)>8){h.classList.toggle('plein',y>H*.6);h.classList.toggle('haut',y>der&&y>80&&!h.classList.contains('ou'));der=y}
+ lire();if(calme){p=[...but];return dessin()}if(!marche){marche=1;avant=performance.now();requestAnimationFrame(tour)}}
+// La barre de Safari change la hauteur visible en plein défilement : on ne recalcule que si la scène change vraiment de taille.
+function taille(){const w=vues[0].clientWidth,hh=vues[0].clientHeight;if(w===W&&hh===HV)return;W=w;HV=hh;port=matchMedia('(max-aspect-ratio:1/1)').matches;H=HV-(port?110:0);OX=port?240:0;PW=port?890:1440;co=Math.max(W/1440,HV/816);const k=H*(port?.56:.76)/FA.h;w0=FA.w*k;h0=FA.h*k;e.style.width=w0+'px';e.style.height=h0+'px';e.style.borderRadius=w0*.095+'px';lire();p=[...but];dessin(1)}
+addEventListener('resize',taille);addEventListener('scroll',defile,{passive:true});taille();h.classList.toggle('plein',scrollY>H*.6);
+window.__p=x=>{scrollTo(0,secs[0].offsetTop+x*(secs[0].offsetHeight-HV));lire();p=[...but];dessin(1)};window.__q=()=>{lire();p=[...but];dessin(1)};
+mb.onclick=()=>mb.setAttribute('aria-expanded',h.classList.toggle('ou'));$$('header nav a').forEach(a=>a.onclick=()=>{h.classList.remove('ou');mb.setAttribute('aria-expanded',false)});
+const sb=$$('.sw button');sb.forEach((b,i)=>b.onclick=()=>{sb.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.f').forEach(c=>{const d=c.dataset;c.querySelector('.v').textContent=(i?d.y:d.m)+' €';c.querySelector('.pe').textContent=i?'par an':'par mois';c.querySelector('.so').textContent=i?`Soit ${d.ym} € par mois`:'Facturé chaque mois'})})})();
 </script></body></html>
