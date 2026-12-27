@@ -1,159 +1,24 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="google-site-verification" content="AytkcM_oPUq75faQe6xkJst43Ikc8Ywqbo24vdkkY_8">
-<title>REPZ, l’app des coachs sportifs</title>
-<meta name="description" content="Élèves, programmes, repas, agenda, messages et paiements : REPZ réunit tout le travail du coach sportif dans une seule app, sur iPhone et ordinateur.">
-<meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://repzcoach.app/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://repzcoach.app/"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="REPZ, l’app des coachs sportifs"><meta property="og:description" content="Tous vos élèves. Une seule app. Gratuit pendant le lancement.">
-<meta property="og:image" content="https://repzcoach.app/premium/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="premium/style.css">
-<script>document.documentElement.classList.add('js')</script>
-<script type="module" src="premium/app.js"></script>
-</head>
-<body>
-<a class="saut" href="#contenu">Aller au contenu</a>
-<header class="barre">
-  <a class="logo" href="#haut" aria-label="REPZ, haut de page"><img src="premium/img/logo.webp" width="88" height="40" alt="REPZ"></a>
-  <nav id="menu" aria-label="Menu principal">
-    <a href="#fonctions">Fonctions</a><a href="#eleves">Côté élève</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a>
-    <a class="connexion" href="/app/">Se connecter</a>
-  </nav>
-  <a class="btn petit" href="/app/?inscription">Créer mon compte</a>
-  <button class="burger" aria-expanded="false" aria-controls="menu"><span class="cache">Menu</span></button>
-</header>
-
-<main id="contenu">
-<section class="vitrine" id="haut">
-  <div class="vitrine-vue">
-    <picture><source media="(max-aspect-ratio:8/10)" srcset="premium/scene/p00.webp"><img class="vitrine-fixe" src="premium/scene/l00.webp" alt="Le tableau de bord REPZ sur ordinateur et la liste des élèves sur téléphone" fetchpriority="high"></picture>
-    <canvas aria-hidden="true"></canvas>
-    <div class="plan plan-pc" aria-hidden="true"><img src="premium/img/pc-accueil.webp" alt="">
-      <span class="repere" style="left:298px;top:480px;width:274px;height:180px"><b>Qui s’entraîne</b></span>
-      <span class="repere" style="left:1066px;top:104px;width:336px;height:370px"><b class="droite">Votre journée</b></span>
-      <span class="repere" style="left:851px;top:480px;width:274px;height:180px"><b>Ce qui est payé</b></span>
-    </div>
-    <div class="plan plan-tel" aria-hidden="true"><div><img src="premium/img/tel-eleves.webp" alt=""></div></div>
-    <div class="vitrine-texte">
-      <h1>Tous vos élèves.<br>Une seule app.</h1>
-      <p>Programmes, repas, agenda, messages et paiements des coachs sportifs, réunis.</p>
-      <div class="actions"><a class="btn" href="/app/?inscription">Créer mon compte gratuit</a><a class="btn clair" href="#fonctions">Essayer l’app ici</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="phrase" aria-label="Pourquoi REPZ">
-  <p class="eclaire">Vous avez choisi ce métier pour coacher. Pas pour recopier des tableaux, chercher un message ou courir après un paiement.</p>
-</section>
-
-<section class="bloc" id="fonctions" data-apercu="eleves">
-  <div class="tete r"><h2>Sachez qui relancer.</h2><p>Chaque élève tient sur une ligne. Touchez un nom pour ouvrir sa fiche.</p></div>
-  <div class="suivi r">
-    <div class="liste"><div class="segments" role="group" aria-label="Filtrer les élèves"></div><ul></ul></div>
-    <div class="fiche" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="bloc beige" data-apercu="programme">
-  <div class="prog">
-    <div class="tete r"><h2>Vous l’écrivez.<br>Léa l’a déjà.</h2><p>Changez une série ou ajoutez un exercice&nbsp;: son téléphone suit.</p></div>
-    <div class="editeur panneau r"><div class="editeur-haut"><b>Séance A, bas du corps</b><span></span></div><ul></ul><div class="ajouts"><span>Ajouter</span></div></div>
-    <div class="tel r" aria-hidden="true"><div class="ecran"><div class="heure">09:41</div><h3>Bas du corps</h3><p class="duree"></p><ul></ul><div class="go">Commencer la séance</div></div></div>
-  </div>
-</section>
-
-<section class="bloc" data-apercu="nutrition">
-  <div class="nutri">
-    <div class="tete r"><h2>Un objectif, un plan de repas.</h2></div>
-    <div class="nutri-reglages r"><div class="segments" role="group" aria-label="Objectif de l’élève"></div><label class="bascule"><input type="checkbox" checked><i></i><span>Jour d’entraînement</span></label></div>
-    <div class="kcal r"><strong>1 900</strong><span>kcal par jour</span></div>
-    <div class="macros r"></div>
-    <ul class="repas r"></ul>
-  </div>
-</section>
-
-<section class="bloc charge" data-apercu="charge">
-  <div class="tete r"><h2>La progression se voit.</h2><p>Charges, répétitions et records de chaque élève, séance après séance.</p></div>
-  <div class="courbe"><div class="lecture" aria-live="off"><strong></strong><span></span></div><svg class="devoile" viewBox="0 0 1200 420" preserveAspectRatio="none" role="img" aria-label="Charge de Léa au squat sur douze semaines : de 30 à 52,5 kg"></svg><div class="semaines" aria-hidden="true"></div></div>
-</section>
-
-<section class="bloc beige">
-  <div class="tete r"><h2>La semaine et les comptes, réglés.</h2></div>
-  <div class="gestion">
-    <div class="panneau agenda r" data-apercu="agenda"><div class="agenda-haut"><b>Semaine du 14 décembre</b><span>Touchez une heure libre</span></div><div class="grille"></div></div>
-    <div class="paie r" data-apercu="paiements"><p>Reçu ce mois-ci</p><strong></strong><ul></ul></div>
-  </div>
-</section>
-
-<section class="bloc messages" data-apercu="messages">
-  <div class="tete r"><h2>Vos élèves ne se perdent plus dans vos messages.</h2><p>Texte, photo, vidéo ou vocal, séparés de votre vie privée. Répondez à Léa&nbsp;:</p><div class="reponses"></div></div>
-  <div class="fil" aria-live="polite"></div>
-</section>
-
-<section class="bloc bilan" data-apercu="bilan" aria-label="Statistiques et progression">
-  <p class="recit"></p>
-  <p class="note r">Le bilan de chaque élève, prêt le lundi matin.</p>
-</section>
-
-<section class="bloc beige cote-eleve" id="eleves">
-  <div class="tete r"><h2>Et vos élèves ont la leur.</h2><p>Gratuite pour eux, sur iPhone et sur ordinateur.</p></div>
-  <div class="telephones">
-    <figure data-p="-30"><div class="tel"><img loading="lazy" src="premium/img/el-accueil.webp" alt="La journée de l’élève : repas, eau, pas et sommeil"></div><figcaption>Sa journée</figcaption></figure>
-    <figure data-p="40"><div class="tel"><img loading="lazy" src="premium/img/el-seance.webp" alt="La séance du jour avec ses exercices"></div><figcaption>Sa séance</figcaption></figure>
-    <figure data-p="-10"><div class="tel"><img loading="lazy" src="premium/img/el-repas.webp" alt="Les repas du jour à cocher"></div><figcaption>Ses repas</figcaption></figure>
-    <figure data-p="60"><div class="tel"><img loading="lazy" src="premium/img/el-progres.webp" alt="La courbe de poids de l’élève"></div><figcaption>Ses progrès</figcaption></figure>
-  </div>
-</section>
-
-<section class="bloc etapes" id="etapes">
-  <h2 class="r">Prêt en une soirée.</h2>
-  <ol>
-    <li class="r"><h3>Créez votre espace</h3><p>Votre compte, vos tarifs et vos premiers modèles.</p></li>
-    <li class="r"><h3>Invitez vos élèves</h3><p>Un par un, ou toute votre liste depuis Excel ou Google Sheets.</p></li>
-    <li class="r"><h3>Coachez</h3><p>Séances, repas, fiches et messages arrivent au même endroit.</p></li>
-  </ol>
-</section>
-
-<section class="bloc tarifs" id="tarifs" data-apercu="tarifs">
-  <div class="tete r"><h2>Gratuit pendant le lancement.</h2><p>Sans carte bancaire. Ces prix s’appliqueront ensuite, selon votre nombre d’élèves.</p></div>
-  <div class="choix r"><label for="nombre">Vous suivez <output for="nombre">12 élèves</output></label><input id="nombre" type="range" min="1" max="100" value="12"><div class="segments" role="group" aria-label="Rythme de paiement"></div></div>
-  <div class="formules r"></div>
-  <details class="detail"><summary>Comparer les formules en détail</summary><div class="tableau"></div></details>
-  <p class="note">Prix TTC, sans engagement. Pour vos élèves, l’app est toujours gratuite. Paiement en ligne bientôt disponible.</p>
-</section>
-
-<section class="bloc questions" id="questions">
-  <div class="tete r" id="faq"><h2>Vos questions.</h2><p>Une autre&nbsp;? <a href="mailto:support@repzcoach.app">support@repzcoach.app</a></p></div>
-  <div class="r">
-    <details><summary>Mes élèves doivent-ils payer&nbsp;?</summary><p>Non. Seul le coach a un abonnement. Vos élèves rejoignent votre espace avec le code personnel que vous leur envoyez.</p></details>
-    <details><summary>C’est vraiment gratuit en ce moment&nbsp;?</summary><p>Oui, sans carte bancaire. Vous serez prévenu avant la fin du lancement, et vous pourrez choisir une formule ou arrêter.</p></details>
-    <details><summary>Puis-je réutiliser mes programmes&nbsp;?</summary><p>Oui. Enregistrez un programme ou un plan de repas comme modèle, appliquez-le à un autre élève, puis changez ce qui diffère pour lui.</p></details>
-    <details><summary>Sur quels appareils ça marche&nbsp;?</summary><p>Sur iPhone et sur ordinateur, pour vous et vos élèves.</p></details>
-    <details><summary>Les données de mes élèves sont-elles protégées&nbsp;?</summary><p>Un élève ne voit que ses données, et vous ne voyez que celles de vos élèves. Elles sont stockées en Irlande, dans l’Union européenne. Elles ne sont ni vendues, ni utilisées pour de la publicité.</p></details>
-    <details><summary>Ça marche avec une montre&nbsp;?</summary><p>Dans l’app installée sur iPhone, REPZ peut lire le poids, les pas et le sommeil enregistrés dans Apple Santé, si l’élève l’autorise. La version web ne le permet pas.</p></details>
-    <details><summary>Je suis élève, comment rejoindre mon coach&nbsp;?</summary><p>Ouvrez REPZ, créez un compte « Client » et saisissez le code reçu de votre coach.</p></details>
-    <details><summary>J’ai oublié mon mot de passe</summary><p>Sur l’écran de connexion, touchez « Mot de passe oublié&nbsp;? », saisissez votre adresse et ouvrez le lien reçu par e-mail.</p></details>
-    <details><summary>Puis-je arrêter ou supprimer mon compte&nbsp;?</summary><p>À tout moment, dans les réglages de l’app. Si un coach supprime son compte, ses données et celles de ses élèves sont effacées.</p></details>
-  </div>
-</section>
-
-<section class="fin">
-  <picture><source media="(max-aspect-ratio:8/10)" srcset="premium/scene/pfin.webp"><img loading="lazy" src="premium/scene/lfin.webp" alt=""></picture>
-  <div><h2 class="r">Votre premier élève,<br>dès ce soir.</h2><a class="btn" href="/app/?inscription">Créer mon compte gratuit</a></div>
-</section>
-</main>
-
-<footer class="pied">
-  <img src="premium/img/logo.webp" width="77" height="35" alt="REPZ">
-  <nav aria-label="Pied de page"><a href="coach.html">Espace coach</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="mentions-legales.html">Mentions légales</a><a href="mailto:contact@repzcoach.app">contact@repzcoach.app</a></nav>
-  <p>© 2026 REPZ. Conçue en France. Élèves et chiffres des aperçus inventés.</p>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="google-site-verification" content="AytkcM_oPUq75faQe6xkJst43Ikc8Ywqbo24vdkkY_8" />
+    <link rel="canonical" href="https://repzcoach.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://repzcoach.app/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://repzcoach.app/partage.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>REPZ, l’app des coachs sportifs</title><meta name="description" content="Programmes, repas, agenda, messages et paiements : suivez tous vos élèves dans une seule app. Gratuit pendant le lancement."/><meta property="og:title" content="REPZ, l’app des coachs sportifs"/><meta property="og:description" content="Programmes, repas, agenda, messages et paiements : suivez tous vos élèves dans une seule app. Gratuit pendant le lancement."/><link rel="preload" href="/assets/archivo-latin-wdth-normal-CJvAY45-.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" crossorigin src="/assets/index-BWfvPHEe.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C2rmvsNf.css">
+  </head>
+  <body>
+    <div id="racine"><main class="accueil" data-pret="false" data-descendu="false" data-fixe="false"><header data-descendu="false" class="entree-nav fixed inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-5 md:px-12 md:py-7"><a href="/" class="titre-large logo text-[1.6rem] leading-none tracking-tight" aria-label="REPZ, accueil">REPZ</a><nav aria-label="Principale" class="absolute left-1/2 hidden -translate-x-1/2 gap-12 lg:flex"><a href="#fonctions" class="lien-nav py-2">Fonctions</a><a href="#demarrer" class="lien-nav py-2">Démarrer</a><a href="#tarifs" class="lien-nav py-2">Tarifs</a><a href="#questions" class="lien-nav py-2">Questions</a></nav><div class="flex items-center gap-3"><a href="https://repzcoach.app/app/" class="lien-nav mr-3 hidden py-2 xl:block">Se connecter</a><a href="https://repzcoach.app/app/?inscription" class="bouton hidden px-6 py-3 sm:inline-flex">Commencer<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><button type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Ouvrir le menu" class="ouvre-menu grid size-12 place-items-center rounded-full bg-[#f7f5f0]/85 lg:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header><div class="plateau"><picture><source media="(max-aspect-ratio: 17/20)" srcSet="/photo/affiche-m.webp"/><img src="/photo/affiche.webp" alt="" fetchPriority="high" class="absolute inset-0 h-full w-full object-cover"/></picture><div class="scene absolute inset-0"></div><div class="fondu"></div></div><div class="suite-page"><div class="voyage"><div class="fixe"><div class="texte heros"><div class="bloc"><p class="surtitre">L’app des coachs sportifs</p><h1 class="titre-large titre"><span class="ligne"><span>Tous vos<!-- --> </span></span><span class="ligne"><span>élèves.<!-- --> </span></span><span class="ligne fort"><span>Une app.<!-- --> </span></span></h1><p class="suite sous-titre">Programmes, repas, agenda et messages : tout votre coaching au même endroit.</p><a href="https://repzcoach.app/app/?inscription" class="suite bouton pointer-events-auto w-fit px-8 py-4">Créer mon compte gratuit<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><p class="suite reperes" aria-hidden="true"><span class="actif">01</span><span>02</span><span>03</span></p></div><div class="texte sans-voile"><p class="phrase titre-large">Moins de tableaux. Plus de coaching.</p></div><section aria-labelledby="titre-coaching" class="texte points-bloc"><div class="bloc"><h2 id="titre-coaching" class="point surtitre">Au quotidien</h2><ol class="points"><li class="point"><span class="numero" aria-hidden="true">0<!-- -->1</span><h3 class="titre-large">Programmes</h3><p>Vous écrivez la séance, votre élève l’a sur son téléphone.</p></li><li class="point"><span class="numero" aria-hidden="true">0<!-- -->2</span><h3 class="titre-large">Nutrition</h3><p>Un plan de repas calculé sur son objectif.</p></li><li class="point"><span class="numero" aria-hidden="true">0<!-- -->3</span><h3 class="titre-large">Suivi</h3><p>Poids, charges et séances : vous savez qui relancer.</p></li></ol></div></section><div class="texte sans-voile"><p class="espace titre-large">En salle ou à distance, gardez chaque élève en vue.</p></div></div></div><div class="pleine"><section id="fonctions" aria-labelledby="titre-fonctions" class="partie fonctions"><h2 id="titre-fonctions" class="titre-large grand-titre">Votre journée de coach, sur un seul écran.</h2><div class="visite"><ol><li data-actif="true"><p class="nom">Élèves</p><h3 class="titre-large">Sachez qui relancer.</h3><p class="lecture">Les fiches à lire et les élèves silencieux sont en haut de l’écran. Touchez un nom, tout son suivi s’ouvre.</p><div class="telephone"><img src="/ecrans/eleves.webp" alt="Page Élèves de l’app REPZ" width="620" height="1342" loading="lazy" decoding="async"/></div></li><li data-actif="false"><p class="nom">Programmes</p><h3 class="titre-large">Écrivez une fois, adaptez à chacun.</h3><p class="lecture">Piochez dans plus de 800 exercices, gardez vos programmes en modèles, puis changez ce qui diffère pour chaque élève.</p><div class="telephone"><img src="/ecrans/programme.webp" alt="Page Programmes de l’app REPZ" width="620" height="1342" loading="lazy" decoding="async"/></div></li><li data-actif="false"><p class="nom">Nutrition</p><h3 class="titre-large">Des repas qui suivent l’objectif.</h3><p class="lecture">REPZ calcule les calories et les protéines. Vous ajustez, jour d’entraînement ou jour de repos.</p><div class="telephone"><img src="/ecrans/nutrition.webp" alt="Page Nutrition de l’app REPZ" width="620" height="1342" loading="lazy" decoding="async"/></div></li><li data-actif="false"><p class="nom">Agenda</p><h3 class="titre-large">Une semaine claire.</h3><p class="lecture">Séances, visios et bilans au même endroit. Vos élèves réservent sur les créneaux que vous ouvrez.</p><div class="telephone"><img src="/ecrans/agenda.webp" alt="Page Agenda de l’app REPZ" width="620" height="1342" loading="lazy" decoding="async"/></div></li><li data-actif="false"><p class="nom">Paiements</p><h3 class="titre-large">Qui a payé, qui doit encore.</h3><p class="lecture">Notez chaque paiement reçu et envoyez un rappel à tous les retardataires en une fois.</p><div class="telephone"><img src="/ecrans/paiements.webp" alt="Page Paiements de l’app REPZ" width="620" height="1342" loading="lazy" decoding="async"/></div></li></ol><div class="montre" aria-hidden="true"><div class="telephone"><img src="/ecrans/eleves.webp" alt="" width="620" height="1342" loading="lazy" data-actif="true"/><img src="/ecrans/programme.webp" alt="" width="620" height="1342" loading="lazy" data-actif="false"/><img src="/ecrans/nutrition.webp" alt="" width="620" height="1342" loading="lazy" data-actif="false"/><img src="/ecrans/agenda.webp" alt="" width="620" height="1342" loading="lazy" data-actif="false"/><img src="/ecrans/paiements.webp" alt="" width="620" height="1342" loading="lazy" data-actif="false"/></div></div></div></section><section aria-labelledby="titre-eleves" class="partie eleves"><div><h2 id="titre-eleves" class="titre-large grand-titre">Et vos élèves ont la leur.</h2><p class="lecture">Gratuite pour eux, sur iPhone et sur ordinateur. Ils rejoignent votre espace avec votre code.</p></div><ul><li><div class="telephone"><img src="/ecrans/eleve-journee.webp" alt="Sa journée, dans l’app de l’élève" width="620" height="1342" loading="lazy" decoding="async"/></div><p>Sa journée</p></li><li><div class="telephone"><img src="/ecrans/eleve-seance.webp" alt="Sa séance, dans l’app de l’élève" width="620" height="1342" loading="lazy" decoding="async"/></div><p>Sa séance</p></li><li><div class="telephone"><img src="/ecrans/eleve-progres.webp" alt="Ses progrès, dans l’app de l’élève" width="620" height="1342" loading="lazy" decoding="async"/></div><p>Ses progrès</p></li></ul></section><section aria-labelledby="titre-programmes" class="programmes"><h2 id="titre-programmes" class="titre-large">Un point de départ pour chaque objectif.</h2><p class="lecture">Indiquez l’objectif, le niveau et le matériel : REPZ prépare un premier programme. Vous le relisez, vous l’ajustez, vous l’envoyez.</p><ul><li class="programme"><div class="cadre"><img src="/programmes/perte.webp" alt="" width="832" height="1024" loading="lazy" decoding="async"/></div><h3 class="titre-large">Perte de poids</h3><p>Des séances et un plan de repas qui vont dans le même sens.</p></li><li class="programme"><div class="cadre"><img src="/programmes/masse.webp" alt="" width="832" height="1024" loading="lazy" decoding="async"/></div><h3 class="titre-large">Prise de muscle</h3><p>Des charges et des records suivis séance après séance.</p></li><li class="programme"><div class="cadre"><img src="/programmes/force.webp" alt="" width="832" height="1024" loading="lazy" decoding="async"/></div><h3 class="titre-large">Force</h3><p>Séries, répétitions et temps de repos réglés pour soulever plus lourd.</p></li><li class="programme"><div class="cadre"><img src="/programmes/forme.webp" alt="" width="832" height="1024" loading="lazy" decoding="async"/></div><h3 class="titre-large">Remise en forme</h3><p>En salle, avec des haltères ou au poids du corps, pour reprendre en douceur.</p></li></ul></section><section id="demarrer" aria-labelledby="titre-demarrer" class="partie demarrer"><h2 id="titre-demarrer" class="titre-large grand-titre">Prêt en une soirée.</h2><ol><li><h3 class="titre-large">Créez votre espace</h3><p>Votre compte, vos tarifs et vos premiers modèles.</p></li><li><h3 class="titre-large">Invitez vos élèves</h3><p>Un par un, ou toute votre liste depuis Excel ou Google Sheets.</p></li><li><h3 class="titre-large">Coachez</h3><p>Séances, repas, fiches et messages arrivent au même endroit.</p></li></ol></section><section id="tarifs" aria-labelledby="titre-tarifs" class="partie tarifs"><h2 id="titre-tarifs" class="titre-large grand-titre">Gratuit pendant le lancement.</h2><p class="lecture">Toutes les fonctions, sans carte bancaire. Ces prix s’appliqueront ensuite, selon votre nombre d’élèves.</p><div class="reglages"><label for="nombre">Vous suivez <output for="nombre">12 élèves</output><input id="nombre" type="range" min="1" max="100" aria-valuetext="12 élèves, formule Pro" value="12"/></label><fieldset class="choix"><legend class="sr-only">Rythme de paiement</legend><label><input type="radio" name="rythme" checked=""/><span>Par mois</span></label><label><input type="radio" name="rythme"/><span>Par an</span></label></fieldset></div><ul class="formules"><li data-choisie="false"><h3 class="titre-large">Starter</h3><p>Pour vos premiers élèves.</p><p class="prix">19,99 €</p><p>par mois</p><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Jusqu’à 10 élèves</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Programmes, repas, agenda et messages</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>5 modèles de programme</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>4 semaines d’historique</li></ul><a href="https://repzcoach.app/app/?inscription" class="bouton justify-center px-6 py-4">Commencer gratuitement</a></li><li data-choisie="true"><h3 class="titre-large">Pro</h3><p>Pour un coaching qui grandit.</p><p class="prix">29,99 €</p><p>par mois</p><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Jusqu’à 30 élèves</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Modèles et historique illimités</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Messages automatiques</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Bilans en PDF</li></ul><a href="https://repzcoach.app/app/?inscription" class="bouton justify-center px-6 py-4">Commencer gratuitement</a></li><li data-choisie="false"><h3 class="titre-large">Business</h3><p>Pour les coachs très suivis et les structures.</p><p class="prix">49,99 €</p><p>par mois</p><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Jusqu’à 100 élèves</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tout ce que contient Pro</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Statistiques financières</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Votre marque dans l’app des élèves</li></ul><a href="https://repzcoach.app/app/?inscription" class="bouton justify-center px-6 py-4">Commencer gratuitement</a></li></ul><p class="note">Prix TTC, sans engagement. L’app est toujours gratuite pour vos élèves. Paiement en ligne bientôt disponible.</p></section><section id="questions" aria-labelledby="titre-questions" class="partie questions"><h2 id="titre-questions" class="titre-large grand-titre">Vos questions.</h2><div><details><summary>Mes élèves doivent-ils payer ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Non. Seul le coach a un abonnement. Vos élèves rejoignent votre espace avec le code que vous leur envoyez.</p></details><details><summary>C’est vraiment gratuit en ce moment ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Oui, sans carte bancaire. Vous serez prévenu avant la fin du lancement, et vous pourrez choisir une formule ou arrêter.</p></details><details><summary>Puis-je reprendre mes élèves actuels ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Oui. Vous pouvez importer votre liste depuis Excel, Google Sheets ou Numbers, ou les inviter un par un.</p></details><details><summary>Sur quels appareils ça marche ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Sur iPhone et sur ordinateur, pour vous comme pour vos élèves.</p></details><details><summary>Les données de mes élèves sont-elles protégées ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Un élève ne voit que ses données, et vous ne voyez que celles de vos élèves. Elles sont stockées en Irlande, dans l’Union européenne. Elles ne sont ni vendues, ni utilisées pour de la publicité.</p></details><details><summary>Puis-je arrêter quand je veux ?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Oui, à tout moment, dans les réglages de l’app. Si vous supprimez votre compte, vos données et celles de vos élèves sont effacées.</p></details></div></section></div><div class="fin"><section aria-labelledby="titre-fin" class="fixe"><div class="texte"><div class="bloc"><h2 id="titre-fin" class="final titre-large titre-fin">Votre premier élève, dès ce soir.</h2><p class="final sous-titre une-ligne">Gratuit pendant le lancement, sans carte bancaire.</p><a href="https://repzcoach.app/app/?inscription" class="final bouton pointer-events-auto w-fit px-8 py-4">Créer mon compte gratuit<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section></div><footer class="pied"><p class="titre-large">REPZ</p><nav aria-label="Pied de page"><a href="mailto:support@repzcoach.app">support@repzcoach.app</a><a href="https://repzcoach.app/confidentialite.html">Confidentialité</a><a href="https://repzcoach.app/conditions.html">Conditions</a><a href="https://repzcoach.app/mentions-legales.html">Mentions légales</a></nav><p>© 2026 REPZ. Conçue en France. Élèves et chiffres des écrans inventés.</p></footer></div></main></div>
+  </body>
 </html>
