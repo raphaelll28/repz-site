@@ -29,6 +29,15 @@
     return res.json();
   }
 
+  /** Google : seules les vraies pages de coach publiées peuvent être affichées, pas l'exemple ni un lien vide. */
+  function hideFromGoogle() {
+    if (document.querySelector('meta[name="robots"]')) return;
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.append(meta);
+  }
+
   function show(id, text) {
     const value = typeof text === 'string' ? text.trim() : '';
     $(id).textContent = value;
@@ -93,13 +102,15 @@
   }
 
   async function load() {
+    if (demo || !slug) hideFromGoogle();
     if (demo) return render(EXAMPLE);
     if (!slug) return state('Page introuvable', 'Le lien est incomplet. Demandez-le à nouveau à votre coach.');
     state('Chargement…', '');
     try {
       const p = await rpc('get_coach_page', { p_slug: slug });
-      if (p) render(p);
-      else state('Page introuvable', 'Cette page n’existe pas ou n’est plus en ligne. Vérifiez le lien reçu.');
+      if (p) return render(p);
+      hideFromGoogle();
+      state('Page introuvable', 'Cette page n’existe pas ou n’est plus en ligne. Vérifiez le lien reçu.');
     } catch {
       state('Connexion impossible', 'Vérifiez votre connexion internet et réessayez.', true);
     }

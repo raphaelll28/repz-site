@@ -1,0 +1,6 @@
+# Tout est lisible. Les pages de l'app (/app/) portent leur propre balise « noindex » :
+# il ne faut pas les bloquer ici, sinon Google ne verrait pas cette balise.
+User-agent: *
+Allow: /
+
+Sitemap: https://repzcoach.app/sitemap.xml
