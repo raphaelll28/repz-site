@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Seulement les pages à montrer dans Google. Jamais l'app (/app/) ni le parrainage. -->
+<!-- Seulement les pages à montrer dans Google. Jamais l'app (/app/) ni le parrainage, ni coach.html et conditions.html (noindex). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://repzcoach.app/</loc></url>
   <url><loc>https://repzcoach.app/confidentialite.html</loc></url>
-  <url><loc>https://repzcoach.app/conditions.html</loc></url>
   <url><loc>https://repzcoach.app/mentions-legales.html</loc></url>
 </urlset>
