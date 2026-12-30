@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Seulement les pages à montrer dans Google. Jamais l'app (/app/) ni le parrainage, ni coach.html et conditions.html (noindex). -->
+<!-- Seulement les pages à montrer dans Google. Jamais l'app (/app/) ni le parrainage, ni coach.html et conditions.html (noindex).
+     Les pages de contenu s'ajoutent seules à la compilation, depuis src/contenu/guides.ts. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://repzcoach.app/</loc></url>
   <url><loc>https://repzcoach.app/confidentialite.html</loc></url>
   <url><loc>https://repzcoach.app/mentions-legales.html</loc></url>
+  <url><loc>https://repzcoach.app/application-coach-sportif</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://repzcoach.app/gestion-clients-coach-sportif</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://repzcoach.app/creation-programmes-sportifs</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://repzcoach.app/nutrition-coach-sportif</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://repzcoach.app/suivi-clients-coaching</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
