@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]);r(d[1]);var n=r(d[2]),s=r(d[3]),u=r(d[4]);function c(){return(0,s.useIsDesktop)()?(0,u.jsx)(n.DesktopDashboard,{}):(0,u.jsx)(t.Redirect,{href:"/coach/clients"})}},812,[897,12,952,920,6]);
