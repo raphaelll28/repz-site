@@ -8,9 +8,9 @@
     <meta name="description" content="Découvrez le coaching et laissez vos coordonnées pour être recontacté." />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="/favicon.png" />
-    <link rel="stylesheet" href="/coach.css" />
+    <link rel="stylesheet" href="/coach.css?v=2" />
   </head>
-  <body>
+  <body data-style="color" data-own="0">
     <main id="state">
       <section class="card state" role="status">
         <h1 id="state-title">Chargement…</h1>
@@ -23,81 +23,105 @@
     <main id="page" hidden>
       <p class="example" id="example" hidden>Exemple de page : le formulaire n’envoie rien.</p>
 
-      <header class="hero">
-        <div class="cover" id="cover"></div>
+      <div class="top">
+        <div class="in">
+          <div class="mark"><div class="logo" id="logo" hidden></div><span id="brand"></span></div>
+          <a class="cta small-cta" href="#form-card">Demander un coaching</a>
+        </div>
+      </div>
+
+      <header class="hero in">
+        <div class="shot" id="shot"></div>
         <div class="intro">
-          <div class="faces">
-            <div class="ring" id="avatar"></div>
-            <div class="logo" id="logo" hidden></div>
-          </div>
-          <div class="who">
-            <h1 id="name"></h1>
-            <p class="brand" id="brand" hidden></p>
-          </div>
+          <p class="place" id="place" hidden></p>
+          <h1 id="name"></h1>
           <p class="headline" id="headline" hidden></p>
           <p class="muted" id="specialty" hidden></p>
-          <ul class="chips" id="chips" hidden></ul>
+          <ul class="chips" id="skills" hidden></ul>
           <div class="actions">
             <a class="cta" href="#form-card">Demander un coaching</a>
             <a class="ghost" id="instagram" target="_blank" rel="noopener noreferrer" hidden></a>
           </div>
+          <p class="facts" id="facts" hidden></p>
         </div>
       </header>
 
-      <div class="columns">
-        <div class="content">
-          <section id="bio-card" hidden>
-            <h2>À propos</h2>
-            <p class="bio" id="bio"></p>
-            <ul class="checks" id="certifications" hidden></ul>
-          </section>
+      <section class="in about" id="bio-card" hidden>
+        <div class="face" id="face" hidden></div>
+        <div>
+          <h2 id="bio-title"></h2>
+          <p class="bio" id="bio"></p>
+        </div>
+      </section>
 
-          <section id="results-card" hidden>
-            <h2>Résultats de clients</h2>
-            <div class="results" id="results"></div>
-            <p class="small">Chaque parcours est différent : ces résultats ne sont pas une promesse.</p>
+      <div class="band" id="path-band" hidden>
+        <div class="in path">
+          <section id="career-card" hidden>
+            <h2>Parcours</h2>
+            <ol class="career" id="career"></ol>
           </section>
-
-          <section>
-            <h2 id="offer-title"></h2>
-            <p class="price" id="price" hidden><span id="price-value"></span> <small id="price-interval"></small></p>
-            <div class="offers" id="offers" hidden></div>
-            <h3 id="included-title" hidden>Dans tous les cas</h3>
-            <ul class="included">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>Un programme d’entraînement fait pour vous, avec les vidéos des exercices</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4" /></svg>Un plan nutrition adapté à votre objectif</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4" /></svg>Une fiche du jour rapide : poids, sommeil, énergie</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Une messagerie directe avec votre coach (texte, photo, vocal)</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2>Comment ça se passe</h2>
-            <ol class="steps">
-              <li><strong>Vous laissez vos coordonnées</strong><span>Cela prend une minute, sans engagement.</span></li>
-              <li><strong id="step-2"></strong><span>Vous parlez de votre objectif, de votre niveau et de vos disponibilités.</span></li>
-              <li><strong>Vous commencez votre suivi</strong><span>Votre programme et vos échanges sont dans l’application, sur votre téléphone.</span></li>
-            </ol>
-          </section>
-
-          <section id="reviews-card" hidden>
-            <h2>Avis</h2>
-            <div class="reviews" id="reviews"></div>
-            <p class="small">Avis recueillis et publiés par le coach, non vérifiés par REPZ.</p>
-          </section>
-
-          <section id="faq-card" hidden>
-            <h2>Questions fréquentes</h2>
-            <div id="faq"></div>
+          <section id="diplomas-card" hidden>
+            <h2>Diplômes</h2>
+            <ul class="diplomas" id="diplomas"></ul>
           </section>
         </div>
+      </div>
 
-        <aside>
-          <section class="card" id="form-card">
-            <div>
-              <h2>Je veux être coaché</h2>
-              <p class="muted" id="form-intro"></p>
-            </div>
+      <section class="in" id="results-card" hidden>
+        <h2>Avant, après</h2>
+        <div class="results" id="results"></div>
+        <p class="small">Chaque parcours est différent : ces résultats ne sont pas une promesse.</p>
+      </section>
+
+      <section class="in" id="photos-card" hidden>
+        <h2>En séance</h2>
+        <div class="photos" id="photos"></div>
+      </section>
+
+      <section class="in" id="offer-card">
+        <h2 id="offer-title"></h2>
+        <p class="price" id="price" hidden><span id="price-value"></span> <small id="price-interval"></small></p>
+        <div class="offers" id="offers" hidden></div>
+        <div id="included-card">
+          <h3 id="included-title" hidden>Compris dans chaque formule</h3>
+          <ul class="included" id="included">
+            <li data-id="training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>Un programme d’entraînement fait pour vous, avec les vidéos des exercices</li>
+            <li data-id="nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4" /></svg>Un plan nutrition adapté à votre objectif</li>
+            <li data-id="checkin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4" /></svg>Une fiche du jour rapide : poids, sommeil, énergie</li>
+            <li data-id="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Une messagerie directe avec votre coach (texte, photo, vocal)</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="band" id="reviews-card" hidden>
+        <section class="in">
+          <h2>Ce que disent les clients</h2>
+          <div class="reviews" id="reviews"></div>
+          <p class="small">Avis recueillis et publiés par le coach, non vérifiés par REPZ.</p>
+        </section>
+      </div>
+
+      <section class="in">
+        <h2>Comment ça se passe</h2>
+        <ol class="steps">
+          <li><strong>Vous laissez vos coordonnées</strong><span>Cela prend une minute, sans engagement.</span></li>
+          <li><strong id="step-2"></strong><span>Vous parlez de votre objectif, de votre niveau et de vos disponibilités.</span></li>
+          <li><strong>Vous commencez votre suivi</strong><span>Votre programme et vos échanges sont dans l’application, sur votre téléphone.</span></li>
+        </ol>
+      </section>
+
+      <section class="in" id="faq-card" hidden>
+        <h2>Questions fréquentes</h2>
+        <div id="faq"></div>
+      </section>
+
+      <div class="contact">
+        <div class="in">
+          <div class="pitch">
+            <h2 id="form-title"></h2>
+            <p id="form-intro"></p>
+          </div>
+          <section class="card" id="form-card" aria-labelledby="form-title">
             <form id="form" novalidate>
               <label id="offer-field" hidden><span>Formule</span>
                 <select name="offer" id="offer-select"></select></label>
@@ -122,11 +146,11 @@
             <h2>Demande envoyée</h2>
             <p class="muted" id="sent-text"></p>
           </section>
-        </aside>
+        </div>
       </div>
     </main>
     <footer>Coaching suivi avec <a href="/">REPZ</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>
     <div class="bar" id="bar" hidden><a class="cta" href="#form-card">Demander un coaching</a></div>
-    <script src="/coach.js"></script>
+    <script src="/coach.js?v=2"></script>
   </body>
 </html>

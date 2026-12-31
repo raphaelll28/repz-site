@@ -5,21 +5,39 @@
   const API = 'https://outmoalpawolhpmolvaf.supabase.co/rest/v1/rpc/';
   const KEY = 'sb_publishable_G9Ebe3Jo5FTOz1Z1Z6ENaQ_f1oNcz28';
   const INTERVALS = { month: 'par mois', week: 'par semaine', session: 'par séance', once: 'en une fois' };
+  // Page d'exemple : coach inventé, silhouettes à la place des photos de clients, avis qui dit ce qu'il est.
+  const pose = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#e4ddd3"/><g fill="#b9aea0"><circle cx="150" cy="118" r="38"/><path d="M${150 - w} 400C${150 - w} 260 ${150 - h} 176 150 176S${150 + w} 260 ${150 + w} 400z"/></g></svg>`)}`;
   const EXAMPLE = {
     name: 'Camille Dupont',
-    specialty: 'Perte de poids et remise en forme',
-    bio: 'Coach depuis 8 ans, je vous aide à perdre du poids sans régime strict, avec des séances adaptées à votre emploi du temps.',
+    specialty: 'Coaching perte de poids et remise en forme',
+    bio: 'J’ai commencé le sport à 20 ans, sans jamais avoir aimé ça à l’école. C’est pour cela que j’accompagne surtout des débutants.\n\nAvec moi, pas de régime strict ni de séances de deux heures. On part de votre emploi du temps, on avance par petites étapes et on ajuste chaque semaine.',
     price_cents: 8900,
     interval: 'month',
     page: {
       headline: 'Retrouvez la forme sans y passer vos soirées',
+      cover: `${location.origin}/coach-exemple.jpg`,
       place: 'both',
       city: 'Lyon',
-      certifications: ['BPJEPS Activités de la forme'],
-      offers: [
-        { name: 'Suivi en ligne', priceCents: 8900, interval: 'month', points: ['Programme mis à jour chaque mois', 'Bilan toutes les semaines'] },
-        { name: 'Suivi et séances en salle', priceCents: 19900, interval: 'month', points: ['Tout le suivi en ligne', '2 séances par mois avec moi'] },
+      skills: ['Perte de poids', 'Débutants', 'Remise en forme', 'Renforcement'],
+      since: 2018,
+      career: [
+        { years: 'Depuis 2022', title: 'Coach indépendant', place: 'À Lyon et en ligne' },
+        { years: '2018 à 2022', title: 'Coach en salle de sport', place: 'Cours collectifs et suivi individuel' },
       ],
+      diplomas: [
+        { name: 'BPJEPS Activités de la forme', school: 'Diplôme d’État', year: '2018' },
+        { name: 'Formation en nutrition du sport', year: '2021' },
+      ],
+      results: [
+        { before: pose(88, 74), after: pose(68, 56), name: 'Exemple de client', text: 'Vos photos de clients apparaissent ici, avec leur accord.' },
+        { before: pose(80, 66), after: pose(74, 62), name: 'Exemple de client', text: 'Une phrase explique la durée et le suivi.' },
+      ],
+      offers: [
+        { name: 'Suivi en ligne', priceCents: 8900, interval: 'month', points: ['Programme mis à jour chaque mois', 'Bilan toutes les semaines', 'Réponses à vos messages'] },
+        { name: 'Suivi et séances', priceCents: 19900, interval: 'month', best: true, points: ['Tout le suivi en ligne', '2 séances par mois avec moi', 'Correction de vos mouvements'] },
+        { name: 'Séance seule', priceCents: 5500, interval: 'session', points: ['1 heure en salle ou en extérieur', 'Conseils pour la suite'] },
+      ],
+      reviews: [{ name: 'Exemple d’avis', text: 'Ici s’affichent les vrais mots de vos clients, avec leur prénom.' }],
       faq: [
         { q: 'Faut-il aller en salle ?', a: 'Non. Le programme s’adapte au matériel que vous avez, même à la maison.' },
         { q: 'Je débute, est-ce pour moi ?', a: 'Oui. On commence doucement et chaque exercice est montré en vidéo.' },
@@ -77,9 +95,11 @@
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
   const euros = (cents) => (cents / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: cents % 100 ? 2 : 0 });
 
+  const isPhoto = (url) => typeof url === 'string' && (demo || /^https:\/\//.test(url)) && !!url;
+
   /** Image affichée une fois chargée ; rien si elle manque ou ne s'ouvre pas. */
   function image(url, alt, done) {
-    if (!/^https:\/\//.test(url || '')) return;
+    if (!isPhoto(url)) return;
     const img = new Image();
     img.alt = alt;
     img.onload = () => done(img);
@@ -95,23 +115,56 @@
   /** Ce que le coach a rempli dans « Ma page vitrine » (accroche, formules, résultats, avis, questions). */
   function renderContent(page, name) {
     show('headline', page.headline);
-    $('specialty').classList.toggle('lead', !txt(page.headline));
-
-    $('cover').replaceChildren();
-    document.body.classList.remove('has-cover');
-    image(page.cover, '', (img) => {
-      $('cover').replaceChildren(img);
-      document.body.classList.add('has-cover');
-    });
 
     const city = txt(page.city);
-    const chips = [];
-    if (page.place === 'online' || page.place === 'both') chips.push('En ligne');
-    if (page.place === 'inperson' || page.place === 'both') chips.push(city ? `En présentiel à ${city}` : 'En présentiel');
-    fill('chips', 'chips', chips.map((c) => el('li', '', c)));
+    const online = page.place === 'online' || page.place === 'both';
+    const onSite = page.place === 'inperson' || page.place === 'both';
+    show('place', [onSite && (city ? `En présentiel à ${city}` : 'En présentiel'), online && 'En ligne'].filter(Boolean).join(' et ').replace(' et En ligne', ' et en ligne'));
 
-    const certs = (Array.isArray(page.certifications) ? page.certifications : []).map(txt).filter(Boolean);
-    fill('certifications', 'certifications', certs.map((c) => el('li', '', c)));
+    const skills = (Array.isArray(page.skills) ? page.skills : []).map(txt).filter(Boolean);
+    fill('skills', 'skills', skills.map((c) => el('li', '', c)));
+
+    const years = new Date().getFullYear() - Number(page.since);
+    show('facts', page.since > 1950 && years >= 1 ? `${years} an${years > 1 ? 's' : ''} d’expérience` : '');
+
+    const career = list(page.career).filter((x) => txt(x.title));
+    fill('career-card', 'career', career.map((x) => {
+      const li = el('li');
+      if (txt(x.years)) li.append(el('time', '', txt(x.years)));
+      li.append(el('strong', '', txt(x.title)));
+      if (txt(x.place)) li.append(el('span', '', txt(x.place)));
+      return li;
+    }));
+    // « certifications » : ancienne forme, une simple liste de noms.
+    const old = (Array.isArray(page.certifications) ? page.certifications : []).map((name) => ({ name }));
+    const diplomas = [...list(page.diplomas), ...old].filter((x) => txt(x.name));
+    fill('diplomas-card', 'diplomas', diplomas.map((x) => {
+      const li = el('li');
+      li.append(el('strong', '', txt(x.name)));
+      const more = [txt(x.school), txt(x.year)].filter(Boolean).join(', ');
+      if (more) li.append(el('span', '', more));
+      return li;
+    }));
+    $('path-band').hidden = !career.length && !diplomas.length;
+
+    const photos = (Array.isArray(page.photos) ? page.photos : []).filter((u) => isPhoto(u));
+    fill('photos-card', 'photos', photos.map((u) => {
+      const box = el('div');
+      box.hidden = true;
+      image(u, `${name} en séance`, (img) => {
+        box.replaceChildren(img);
+        box.hidden = false;
+        $('photos-card').hidden = false;
+      });
+      return box;
+    }));
+    $('photos-card').hidden = true;
+    $('photos').classList.toggle('single', photos.length === 1);
+
+    // Ce qui est compris : tout, sauf si le coach a choisi.
+    const kept = Array.isArray(page.included) ? page.included : null;
+    for (const li of $('included').children) li.hidden = !!kept && !kept.includes(li.dataset.id);
+    $('included-card').hidden = !!kept && !kept.length;
 
     const handle = txt(page.instagram).replace(/^@/, '');
     $('instagram').hidden = !/^[A-Za-z0-9._]{1,30}$/.test(handle);
@@ -123,8 +176,11 @@
 
     const offers = list(page.offers).filter((o) => txt(o.name));
     fill('offers', 'offers', offers.map((o) => {
-      const card = el('article', 'offer');
-      card.append(el('h3', '', txt(o.name)));
+      const best = o.best === true && offers.length > 1;
+      const card = el('article', best ? 'offer best' : 'offer');
+      const title = el('h3', '', txt(o.name));
+      if (best) title.append(el('span', 'tag', 'Conseillée'));
+      card.append(title);
       if (o.priceCents > 0) {
         const price = el('p', 'price', euros(o.priceCents));
         price.append(' ', el('small', '', INTERVALS[o.interval] || ''));
@@ -151,7 +207,7 @@
       return opt;
     }));
 
-    const results = list(page.results).filter((x) => /^https:\/\//.test(x.before || '') && /^https:\/\//.test(x.after || ''));
+    const results = list(page.results).filter((x) => isPhoto(x.before) && isPhoto(x.after));
     fill('results-card', 'results', results.map((x) => {
       const who = txt(x.name) || 'Client';
       const fig = el('figure', 'result');
@@ -169,6 +225,8 @@
       return fig;
     }));
 
+    $('results').classList.toggle('single', results.length === 1);
+
     const reviews = list(page.reviews).filter((x) => txt(x.text));
     fill('reviews-card', 'reviews', reviews.map((x) => {
       const q = el('blockquote');
@@ -176,6 +234,8 @@
       if (txt(x.name)) q.append(el('cite', '', txt(x.name)));
       return q;
     }));
+
+    $('reviews').classList.toggle('single', reviews.length === 1);
 
     const faq = list(page.faq).filter((x) => txt(x.q) && txt(x.a));
     fill('faq-card', 'faq', faq.map((x) => {
@@ -211,7 +271,9 @@
     const root = document.documentElement.style;
     root.setProperty('--accent', hex);
     root.setProperty('--accent-ink', light > 0.3 ? '#141416' : '#ffffff');
+    root.setProperty('--accent-btn', light > 0.3 ? '#ffffff' : '#161412');
     root.setProperty('--accent-text', 'var(--text)');
+    document.body.dataset.own = '1';
   }
 
   function render(p) {
@@ -221,15 +283,37 @@
     applyBrand(p.brand_color);
     $('example').hidden = !demo;
     show('name', name);
-    show('brand', p.brand_name === name ? '' : p.brand_name);
+    show('brand', txt(p.brand_name) || name);
     show('specialty', p.specialty);
     $('bio-card').hidden = !show('bio', p.bio);
 
-    const initials = document.createElement('span');
-    initials.textContent = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const page = p.page && typeof p.page === 'object' ? p.page : {};
+    // Grande image : la photo de couverture, sinon la photo de profil, sinon les initiales sur la couleur du coach.
+    const initials = el('span', '', name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
     initials.setAttribute('aria-hidden', 'true');
-    $('avatar').replaceChildren(initials);
-    image(p.photo, `Photo de ${name}`, (img) => $('avatar').replaceChildren(img));
+    $('shot').replaceChildren(initials);
+    $('shot').classList.add('empty');
+    const big = (img) => {
+      $('shot').replaceChildren(img);
+      $('shot').classList.remove('empty');
+    };
+    $('face').hidden = true;
+    let covered = false;
+    // Style choisi par le coach ; sans aucune photo, « photo » n'a pas de sens.
+    const styles = ['color', 'photo', 'dark'];
+    const wanted = (demo && params.get('style')) || page.style;
+    const style = styles.includes(wanted) ? wanted : 'color';
+    document.body.dataset.style = style === 'photo' && !isPhoto(page.cover) && !isPhoto(p.photo) ? 'color' : style;
+    image(page.cover, `${name}, coach sportif`, (img) => {
+      covered = true;
+      big(img);
+    });
+    image(p.photo, `Photo de ${name}`, (img) => {
+      if (!covered) big(img.cloneNode());
+      if (!isPhoto(page.cover)) return;
+      $('face').replaceChildren(img);
+      $('face').hidden = false;
+    });
 
     // Logo de la marque, entier.
     $('logo').hidden = true;
@@ -238,8 +322,10 @@
       $('logo').hidden = false;
     });
 
-    const hasOffers = renderContent(p.page && typeof p.page === 'object' ? p.page : {}, name);
-    $('offer-title').textContent = `Le suivi avec ${first}`;
+    const hasOffers = renderContent(page, name);
+    $('offer-title').textContent = hasOffers ? 'Formules et prix' : `Le suivi avec ${first}`;
+    $('bio-title').textContent = `Je suis ${first}`;
+    $('form-title').textContent = 'Parlons de votre objectif';
     $('price').hidden = hasOffers || !(p.price_cents > 0 && INTERVALS[p.interval]);
     if (!$('price').hidden) {
       $('price-value').textContent = euros(p.price_cents);
