@@ -22,58 +22,111 @@
 
     <main id="page" hidden>
       <p class="example" id="example" hidden>Exemple de page : le formulaire n’envoie rien.</p>
+
       <header class="hero">
-        <div class="ring" id="avatar"></div>
-        <h1 id="name"></h1>
-        <p class="brand" id="brand" hidden></p>
-        <p class="muted" id="specialty" hidden></p>
+        <div class="cover" id="cover"></div>
+        <div class="intro">
+          <div class="faces">
+            <div class="ring" id="avatar"></div>
+            <div class="logo" id="logo" hidden></div>
+          </div>
+          <div class="who">
+            <h1 id="name"></h1>
+            <p class="brand" id="brand" hidden></p>
+          </div>
+          <p class="headline" id="headline" hidden></p>
+          <p class="muted" id="specialty" hidden></p>
+          <ul class="chips" id="chips" hidden></ul>
+          <div class="actions">
+            <a class="cta" href="#form-card">Demander un coaching</a>
+            <a class="ghost" id="instagram" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
       </header>
 
-      <section class="card" id="bio-card" hidden>
-        <h2>Présentation</h2>
-        <p class="bio" id="bio"></p>
-      </section>
+      <div class="columns">
+        <div class="content">
+          <section id="bio-card" hidden>
+            <h2>À propos</h2>
+            <p class="bio" id="bio"></p>
+            <ul class="checks" id="certifications" hidden></ul>
+          </section>
 
-      <section class="card">
-        <h2 id="offer-title"></h2>
-        <p class="price" id="price" hidden><span id="price-value"></span> <small id="price-interval"></small></p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>Un programme d’entraînement fait pour vous, avec les vidéos des exercices</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4" /></svg>Un plan nutrition adapté à votre objectif</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4" /></svg>Une fiche du jour rapide : poids, sommeil, énergie</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Une messagerie directe avec votre coach (texte, photo, vocal)</li>
-        </ul>
-      </section>
+          <section id="results-card" hidden>
+            <h2>Résultats de clients</h2>
+            <div class="results" id="results"></div>
+            <p class="small">Chaque parcours est différent : ces résultats ne sont pas une promesse.</p>
+          </section>
 
-      <section class="card" id="form-card">
-        <div>
-          <h2>Je veux être coaché</h2>
-          <p class="muted" id="form-intro"></p>
+          <section>
+            <h2 id="offer-title"></h2>
+            <p class="price" id="price" hidden><span id="price-value"></span> <small id="price-interval"></small></p>
+            <div class="offers" id="offers" hidden></div>
+            <h3 id="included-title" hidden>Dans tous les cas</h3>
+            <ul class="included">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>Un programme d’entraînement fait pour vous, avec les vidéos des exercices</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4" /></svg>Un plan nutrition adapté à votre objectif</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4" /></svg>Une fiche du jour rapide : poids, sommeil, énergie</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Une messagerie directe avec votre coach (texte, photo, vocal)</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Comment ça se passe</h2>
+            <ol class="steps">
+              <li><strong>Vous laissez vos coordonnées</strong><span>Cela prend une minute, sans engagement.</span></li>
+              <li><strong id="step-2"></strong><span>Vous parlez de votre objectif, de votre niveau et de vos disponibilités.</span></li>
+              <li><strong>Vous commencez votre suivi</strong><span>Votre programme et vos échanges sont dans l’application, sur votre téléphone.</span></li>
+            </ol>
+          </section>
+
+          <section id="reviews-card" hidden>
+            <h2>Avis</h2>
+            <div class="reviews" id="reviews"></div>
+            <p class="small">Avis recueillis et publiés par le coach, non vérifiés par REPZ.</p>
+          </section>
+
+          <section id="faq-card" hidden>
+            <h2>Questions fréquentes</h2>
+            <div id="faq"></div>
+          </section>
         </div>
-        <form id="form" novalidate>
-          <label><span>Prénom</span>
-            <input name="firstName" autocomplete="given-name" maxlength="60" required aria-describedby="e-firstName" />
-            <span class="error" id="e-firstName" hidden></span></label>
-          <label><span>E-mail</span>
-            <input name="email" type="email" autocomplete="email" autocapitalize="none" maxlength="200" required aria-describedby="e-email" />
-            <span class="error" id="e-email" hidden></span></label>
-          <label><span>Téléphone <span>(facultatif)</span></span>
-            <input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
-          <label><span>Votre objectif <span>(facultatif)</span></span>
-            <textarea name="message" maxlength="1000" placeholder="Ex. perdre 5 kg avant l’été, reprendre le sport…"></textarea></label>
-          <p class="error" id="send-error" role="alert" hidden></p>
-          <button type="submit" id="send">Envoyer ma demande</button>
-          <p class="small">Vos coordonnées sont transmises uniquement à ce coach. <a href="/confidentialite.html">Confidentialité</a></p>
-        </form>
-      </section>
 
-      <section class="card state" id="sent" tabindex="-1" hidden>
-        <span class="ok" aria-hidden="true">✓</span>
-        <h2>Demande envoyée</h2>
-        <p class="muted" id="sent-text"></p>
-      </section>
+        <aside>
+          <section class="card" id="form-card">
+            <div>
+              <h2>Je veux être coaché</h2>
+              <p class="muted" id="form-intro"></p>
+            </div>
+            <form id="form" novalidate>
+              <label id="offer-field" hidden><span>Formule</span>
+                <select name="offer" id="offer-select"></select></label>
+              <label><span>Prénom</span>
+                <input name="firstName" autocomplete="given-name" maxlength="60" required aria-describedby="e-firstName" />
+                <span class="error" id="e-firstName" hidden></span></label>
+              <label><span>E-mail</span>
+                <input name="email" type="email" autocomplete="email" autocapitalize="none" maxlength="200" required aria-describedby="e-email" />
+                <span class="error" id="e-email" hidden></span></label>
+              <label><span>Téléphone <span>(facultatif)</span></span>
+                <input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+              <label><span>Votre objectif <span>(facultatif)</span></span>
+                <textarea name="message" maxlength="900" placeholder="Ex. perdre 5 kg avant l’été, reprendre le sport…"></textarea></label>
+              <p class="error" id="send-error" role="alert" hidden></p>
+              <button type="submit" id="send">Envoyer ma demande</button>
+              <p class="small">Vos coordonnées sont transmises uniquement à ce coach. <a href="/confidentialite.html">Confidentialité</a></p>
+            </form>
+          </section>
+
+          <section class="card state" id="sent" tabindex="-1" hidden>
+            <span class="ok" aria-hidden="true">✓</span>
+            <h2>Demande envoyée</h2>
+            <p class="muted" id="sent-text"></p>
+          </section>
+        </aside>
+      </div>
     </main>
     <footer>Coaching suivi avec <a href="/">REPZ</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>
+    <div class="bar" id="bar" hidden><a class="cta" href="#form-card">Demander un coaching</a></div>
     <script src="/coach.js"></script>
   </body>
 </html>
