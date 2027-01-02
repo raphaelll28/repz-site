@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return s}});var t=r(d[0]);r(d[1]);var n=r(d[2]),o=r(d[3]),u=r(d[4]);function s(){return(0,o.useIsDesktop)()?(0,u.jsx)(n.DesktopDashboard,{}):(0,u.jsx)(t.Redirect,{href:"/coach/today"})}},820,[918,12,988,945,6]);

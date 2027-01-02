@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]);r(d[1]);var n=r(d[2]),u=r(d[3]),s=r(d[4]);function c(){return(0,u.useIsDesktop)()?(0,s.jsx)(t.Redirect,{href:"/coach/templates"}):(0,s.jsx)(n.PhoneTemplates,{tab:!0})}},823,[918,12,1163,945,6]);
